@@ -2,28 +2,28 @@
   {
     "id": "estate-wallet",
     "name": "Estate Wallet",
-    "tagline": "Автосборка v1.1.2",
+    "tagline": "Изменен источник патчноутов",
     "category": null,
-    "version": "v1.1.2",
-    "published_at": "2026-12-10T20:07:02Z",
+    "version": "v1.1.2-1",
+    "published_at": "2026-12-10T20:30:24Z",
     "source": "official",
     "repo_full_name": "council-estate/estate-market",
-    "release_url": "https://github.com/council-estate/estate-market/releases/tag/estate-wallet-v1.1.2",
+    "release_url": "https://github.com/council-estate/estate-market/releases/tag/estate-wallet-v1.1.2-1",
     "author": {
       "username": "council-estate",
       "display_name": "council-estate",
       "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
       "profile_url": "https://github.com/council-estate"
     },
-    "notes": "Автосборка v1.1.2",
+    "notes": "Изменен источник патчноутов\n",
     "downloads": {
       "android": [
         {
-          "url": "https://github.com/council-estate/estate-market/releases/download/estate-wallet-v1.1.2/EstateWallet-v1.1.2-release.apk",
+          "url": "https://github.com/council-estate/estate-market/releases/download/estate-wallet-v1.1.2-1/EstateWallet-v1.1.2-release.apk",
           "filename": "EstateWallet-v1.1.2-release.apk",
           "size": 35427930,
           "download_count": 0,
-          "sha256": "1cf50e4e8cb0271fe6a4f531c9c0895d63af47dbc19c99948be42ab5de64d3aa"
+          "sha256": "f5240df147718726e3056a901ccc4b1e8ac53fd67ab106cc62ae080c9c957aa1"
         }
       ],
       "windows": [],
