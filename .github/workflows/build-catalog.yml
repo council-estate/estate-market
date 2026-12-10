@@ -94,6 +94,13 @@ jobs:
           def has_any_binary(downloads):
               return any(len(v) > 0 for v in downloads.values())
 
+          def fallback_tagline(body):
+              for line in (body or "").splitlines():
+                  clean = line.strip().lstrip("#>-* ").strip()
+                  if clean:
+                      return clean[:140]
+              return ""
+
           # Load optional metadata overrides (apps-meta.json)
           apps_meta = {}
           if os.path.exists("apps-meta.json"):
@@ -128,7 +135,7 @@ jobs:
               apps[slug] = {
                   "id": slug,
                   "name": meta.get("name") or rel.get("name") or slug,
-                  "tagline": meta.get("tagline") or "",
+                  "tagline": meta.get("tagline") or fallback_tagline(rel.get("body")),
                   "category": meta.get("category"),
                   "version": version,
                   "published_at": rel.get("published_at") or rel.get("created_at"),
