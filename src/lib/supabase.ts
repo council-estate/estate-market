@@ -1,0 +1,158 @@
+import { createClient, type Session, type SupabaseClient } from '@supabase/supabase-js';
+import type { AuthUserProfile, CachedReleasePayload, SupabaseRepoRow } from '../types';
+
+const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || '';
+const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() || '';
+
+let client: SupabaseClient | null = null;
+
+if (supabaseUrl && supabaseAnonKey) {
+  client = createClient(supabaseUrl, supabaseAnonKey, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+    },
+  });
+}
+
+export function isSupabaseConfigured(): boolean {
+  return client !== null;
+}
+
+export function extractUserProfile(session: Session | null): AuthUserProfile | null {
+  if (!session?.user) return null;
+  const meta = session.user.user_metadata || {};
+  const username: string =
+    meta.user_name ||
+    meta.preferred_username ||
+    meta.login ||
+    session.user.email?.split('@')[0] ||
+    'developer';
+  const displayName: string = meta.full_name || meta.name || username;
+  const avatarUrl: string =
+    meta.avatar_url || `https://github.com/${encodeURIComponent(username)}.png`;
+
+  return {
+    id: session.user.id,
+    username,
+    displayName,
+    avatarUrl,
+    profileUrl: `https://github.com/${encodeURIComponent(username)}`,
+    providerToken: session.provider_token || null,
+  };
+}
+
+export async function getCurrentUser(): Promise<AuthUserProfile | null> {
+  if (!client) return null;
+  const { data, error } = await client.auth.getSession();
+  if (error) return null;
+  return extractUserProfile(data.session);
+}
+
+export function onAuthChange(callback: (user: AuthUserProfile | null) => void): () => void {
+  if (!client) return () => {};
+  const { data } = client.auth.onAuthStateChange((_event, session) => {
+    callback(extractUserProfile(session));
+  });
+  return () => data.subscription.unsubscribe();
+}
+
+export async function signInWithGitHub(): Promise<void> {
+  if (!client) {
+    throw new Error('Supabase не настроен. Укажите VITE_SUPABASE_URL и VITE_SUPABASE_ANON_KEY.');
+  }
+  const redirectTo = window.location.origin + window.location.pathname;
+  const { error } = await client.auth.signInWithOAuth({
+    provider: 'github',
+    options: {
+      scopes: 'read:user',
+      redirectTo,
+    },
+  });
+  if (error) throw error;
+}
+
+export async function signOut(): Promise<void> {
+  if (!client) return;
+  await client.auth.signOut();
+}
+
+export async function fetchSupabaseRepos(): Promise<SupabaseRepoRow[]> {
+  if (!client) return [];
+  const { data, error } = await client
+    .from('repos')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.warn('[Estate Market] Не удалось загрузить репозитории из Supabase:', error.message);
+    return [];
+  }
+  return (data || []) as SupabaseRepoRow[];
+}
+
+export interface UpsertRepoPayload {
+  userId: string;
+  repoFullName: string;
+  customTitle: string | null;
+  tagline: string | null;
+  isPublic: boolean;
+  devUsername: string;
+  devDisplayName: string;
+  devAvatarUrl: string;
+  cachedRelease: CachedReleasePayload;
+}
+
+export async function saveUserRepo(payload: UpsertRepoPayload): Promise<SupabaseRepoRow> {
+  if (!client) {
+    throw new Error('Supabase не подключён.');
+  }
+
+  const row = {
+    user_id: payload.userId,
+    repo_full_name: payload.repoFullName,
+    custom_title: payload.customTitle || null,
+    tagline: payload.tagline || null,
+    is_public: payload.isPublic,
+    dev_username: payload.devUsername,
+    dev_display_name: payload.devDisplayName,
+    dev_avatar_url: payload.devAvatarUrl,
+    cached_release: payload.cachedRelease,
+  };
+
+  const { data, error } = await client
+    .from('repos')
+    .upsert(row, { onConflict: 'user_id,repo_full_name' })
+    .select()
+    .single();
+
+  if (error) throw new Error(error.message);
+  return data as SupabaseRepoRow;
+}
+
+export async function updateRepoVisibility(repoId: string, isPublic: boolean): Promise<void> {
+  if (!client) throw new Error('Supabase не подключён.');
+  const { error } = await client
+    .from('repos')
+    .update({ is_public: isPublic })
+    .eq('id', repoId);
+  if (error) throw new Error(error.message);
+}
+
+export async function updateRepoCachedRelease(
+  repoId: string,
+  cachedRelease: CachedReleasePayload
+): Promise<void> {
+  if (!client) return;
+  await client
+    .from('repos')
+    .update({ cached_release: cachedRelease })
+    .eq('id', repoId);
+}
+
+export async function deleteUserRepo(repoId: string): Promise<void> {
+  if (!client) throw new Error('Supabase не подключён.');
+  const { error } = await client.from('repos').delete().eq('id', repoId);
+  if (error) throw new Error(error.message);
+}

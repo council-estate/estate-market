@@ -1,0 +1,137 @@
+[
+  {
+    "id": "estate-vault",
+    "name": "Estate Vault",
+    "tagline": "Офлайн-хранилище ключей и заметок с локальным AES-256 шифрованием",
+    "category": "Безопасность",
+    "version": "v1.4.2",
+    "published_at": "2026-12-08T18:30:00Z",
+    "source": "official",
+    "repo_full_name": "council-estate/estate-market",
+    "release_url": "https://github.com/council-estate/estate-market/releases",
+    "author": {
+      "username": "council-estate",
+      "display_name": "Council Estate",
+      "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
+      "profile_url": "https://github.com/council-estate"
+    },
+    "notes": "## Что нового в v1.4.2\n- Добавлен экспорт резервной копии в зашифрованный `.evlt` контейнер\n- Ускорен холодный старт на Android 14/15\n- Исправлено отображение длинных ключей в компактном режиме\n\n### Проверка целостности\nСверяйте контрольную сумму `SHA-256` перед установкой на рабочую машину.",
+    "downloads": {
+      "android": [
+        {
+          "url": "https://github.com/council-estate/estate-market/releases/download/estate-vault-v1.4.2/estate-vault-v1.4.2-arm64.apk",
+          "filename": "estate-vault-v1.4.2-arm64.apk",
+          "size": 14820352,
+          "download_count": 38,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "windows": [
+        {
+          "url": "https://github.com/council-estate/estate-market/releases/download/estate-vault-v1.4.2/estate-vault-v1.4.2-x64.exe",
+          "filename": "estate-vault-v1.4.2-x64.exe",
+          "size": 24117248,
+          "download_count": 64,
+          "sha256": "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4"
+        }
+      ],
+      "linux": [
+        {
+          "url": "https://github.com/council-estate/estate-market/releases/download/estate-vault-v1.4.2/estate-vault-v1.4.2-x86_64.AppImage",
+          "filename": "estate-vault-v1.4.2-x86_64.AppImage",
+          "size": 28640256,
+          "download_count": 29,
+          "sha256": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
+        },
+        {
+          "url": "https://github.com/council-estate/estate-market/releases/download/estate-vault-v1.4.2/estate-vault-v1.4.2-amd64.deb",
+          "filename": "estate-vault-v1.4.2-amd64.deb",
+          "size": 22410240,
+          "download_count": 17,
+          "sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+        }
+      ],
+      "macos": []
+    }
+  },
+  {
+    "id": "lan-courier",
+    "name": "LAN Courier",
+    "tagline": "Прямая передача файлов и буфера обмена по локальной сети без облаков",
+    "category": "Сеть",
+    "version": "v0.9.1",
+    "published_at": "2026-12-05T11:15:00Z",
+    "source": "official",
+    "repo_full_name": "council-estate/estate-market",
+    "release_url": "https://github.com/council-estate/estate-market/releases",
+    "author": {
+      "username": "council-estate",
+      "display_name": "Council Estate",
+      "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
+      "profile_url": "https://github.com/council-estate"
+    },
+    "notes": "## Релиз v0.9.1\n- Автообнаружение узлов в подсети через mDNS\n- Поддержка докачки крупных файлов (>2 ГБ)\n- Минимальное потребление ОЗУ в фоне (~18 МБ)",
+    "downloads": {
+      "android": [
+        {
+          "url": "https://github.com/council-estate/estate-market/releases/download/lan-courier-v0.9.1/lan-courier-v0.9.1.apk",
+          "filename": "lan-courier-v0.9.1.apk",
+          "size": 9437184,
+          "download_count": 51,
+          "sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+        }
+      ],
+      "windows": [
+        {
+          "url": "https://github.com/council-estate/estate-market/releases/download/lan-courier-v0.9.1/lan-courier-v0.9.1-setup.msi",
+          "filename": "lan-courier-v0.9.1-setup.msi",
+          "size": 15204352,
+          "download_count": 33,
+          "sha256": null
+        }
+      ],
+      "linux": [],
+      "macos": [
+        {
+          "url": "https://github.com/council-estate/estate-market/releases/download/lan-courier-v0.9.1/lan-courier-v0.9.1-universal.dmg",
+          "filename": "lan-courier-v0.9.1-universal.dmg",
+          "size": 19126016,
+          "download_count": 12,
+          "sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+        }
+      ]
+    }
+  },
+  {
+    "id": "track-mon",
+    "name": "TrackMon",
+    "tagline": "Легкий мобильный клиент для мониторинга серверов и логов по SSH",
+    "category": "Администрирование",
+    "version": "v2.1.0",
+    "published_at": "2026-11-28T20:05:00Z",
+    "source": "official",
+    "repo_full_name": "council-estate/estate-market",
+    "release_url": "https://github.com/council-estate/estate-market/releases",
+    "author": {
+      "username": "council-estate",
+      "display_name": "Council Estate",
+      "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
+      "profile_url": "https://github.com/council-estate"
+    },
+    "notes": "## TrackMon v2.1.0\n- Поддержка ключей `ed25519` и аппаратного хранилища Android Keystore\n- Режим терминала с моноширинной сеткой 80x24\n- Экспорт конфигурации хостов в JSON",
+    "downloads": {
+      "android": [
+        {
+          "url": "https://github.com/council-estate/estate-market/releases/download/track-mon-v2.1.0/track-mon-v2.1.0-universal.apk",
+          "filename": "track-mon-v2.1.0-universal.apk",
+          "size": 11953766,
+          "download_count": 87,
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+        }
+      ],
+      "windows": [],
+      "linux": [],
+      "macos": []
+    }
+  }
+]

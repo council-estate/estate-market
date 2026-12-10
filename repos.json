@@ -1,0 +1,4 @@
+{
+  "_comment": "Опциональный статический список публичных GitHub-репозиториев друзей (формат owner/repo). Подтягивается GitHub Action при сборке catalog.json даже без Supabase.",
+  "repos": []
+}

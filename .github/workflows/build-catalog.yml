@@ -1,0 +1,244 @@
+name: Rebuild Store Catalog & Sync Cache
+
+on:
+  repository_dispatch:
+    types: [update-catalog]
+  release:
+    types: [published, edited, deleted]
+  schedule:
+    # Каждые 3 дня в 04:00 UTC: обновляет каталог и поддерживает активность бесплатного Supabase
+    - cron: '0 4 */3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate public/catalog.json and refresh Supabase cache
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python3 - << 'EOF'
+          import json, os, re, subprocess, urllib.error, urllib.parse, urllib.request
+          from datetime import datetime, timezone
+
+          TAG_RE = re.compile(r"^(?P<slug>.+)-(?P<version>v?\d+\.\d+.*)$", re.IGNORECASE)
+
+          PLATFORM_EXTS = {
+              "android": (".apk",),
+              "windows": (".exe", ".msi"),
+              "linux": (".appimage", ".deb", ".rpm"),
+              "macos": (".dmg", ".pkg"),
+          }
+
+          def gh_api_json(endpoint, paginate=False):
+              cmd = ["gh", "api", endpoint]
+              if paginate:
+                  cmd.extend(["--paginate", "--slurp"])
+              raw = subprocess.check_output(cmd)
+              data = json.loads(raw)
+              if paginate and isinstance(data, list):
+                  flat = []
+                  for page in data:
+                      if isinstance(page, list):
+                          flat.extend(page)
+                      elif page is not None:
+                          flat.append(page)
+                  return flat
+              return data
+
+          def parse_checksums(assets):
+              checksums = {}
+              for a in assets:
+                  lower = a["name"].lower()
+                  if lower.endswith(".sha256") or lower == "checksums.txt":
+                      try:
+                          req = urllib.request.Request(
+                              a["browser_download_url"],
+                              headers={"User-Agent": "estate-market-catalog-builder"},
+                          )
+                          txt = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", errors="ignore")
+                          for line in txt.splitlines():
+                              parts = line.strip().split()
+                              if len(parts) >= 2 and re.fullmatch(r"[0-9a-fA-F]{64}", parts[0]):
+                                  checksums[parts[-1].lstrip("*")] = parts[0].lower()
+                      except Exception as exc:
+                          print(f"Warn: failed to read checksum file {a['name']}: {exc}")
+              return checksums
+
+          def extract_downloads(assets):
+              checksums = parse_checksums(assets)
+              downloads = {k: [] for k in PLATFORM_EXTS}
+              for a in assets:
+                  lower = a["name"].lower()
+                  entry = {
+                      "url": a["browser_download_url"],
+                      "filename": a["name"],
+                      "size": a["size"],
+                      "download_count": a["download_count"],
+                      "sha256": checksums.get(a["name"]),
+                  }
+                  for platform, exts in PLATFORM_EXTS.items():
+                      if lower.endswith(exts):
+                          downloads[platform].append(entry)
+                          break
+              return downloads
+
+          def has_any_binary(downloads):
+              return any(len(v) > 0 for v in downloads.values())
+
+          # Load optional metadata overrides (apps-meta.json)
+          apps_meta = {}
+          if os.path.exists("apps-meta.json"):
+              try:
+                  with open("apps-meta.json", encoding="utf-8") as f:
+                      apps_meta = json.load(f)
+              except Exception as exc:
+                  print(f"Warn: failed to parse apps-meta.json: {exc}")
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          releases = gh_api_json(f"repos/{repo}/releases", paginate=True)
+
+          apps = {}
+          for rel in releases:
+              if rel.get("draft") or rel.get("prerelease"):
+                  continue
+              tag = rel.get("tag_name", "")
+              match = TAG_RE.match(tag)
+              if not match:
+                  continue
+              slug = match.group("slug")
+              version = match.group("version")
+              if slug in apps:
+                  continue
+
+              downloads = extract_downloads(rel.get("assets", []))
+              if not has_any_binary(downloads):
+                  continue
+
+              meta = apps_meta.get(slug, {}) if isinstance(apps_meta.get(slug), dict) else {}
+              author = rel.get("author") or {}
+              apps[slug] = {
+                  "id": slug,
+                  "name": meta.get("name") or rel.get("name") or slug,
+                  "tagline": meta.get("tagline") or "",
+                  "category": meta.get("category"),
+                  "version": version,
+                  "published_at": rel.get("published_at") or rel.get("created_at"),
+                  "source": "official",
+                  "repo_full_name": repo,
+                  "release_url": rel.get("html_url"),
+                  "author": {
+                      "username": author.get("login", ""),
+                      "display_name": meta.get("author_name") or author.get("login", ""),
+                      "avatar_url": author.get("avatar_url", ""),
+                      "profile_url": author.get("html_url", ""),
+                  },
+                  "notes": rel.get("body") or "",
+                  "downloads": downloads,
+              }
+
+          # Also load optional static friend repos from repos.json
+          if os.path.exists("repos.json"):
+              try:
+                  with open("repos.json", encoding="utf-8") as f:
+                      static_friends = json.load(f).get("repos", [])
+              except Exception as exc:
+                  print(f"Warn: failed to parse repos.json: {exc}")
+                  static_friends = []
+
+              for item in static_friends:
+                  full_name = item if isinstance(item, str) else item.get("repo", "")
+                  if not full_name or "/" not in full_name:
+                      continue
+                  try:
+                      repo_info = gh_api_json(f"repos/{full_name}")
+                      rel = gh_api_json(f"repos/{full_name}/releases/latest")
+                      downloads = extract_downloads(rel.get("assets", []))
+                      if not has_any_binary(downloads):
+                          continue
+                      owner = repo_info.get("owner") or {}
+                      app_id = "gh-" + re.sub(r"[^a-z0-9]+", "-", full_name.lower()).strip("-")
+                      apps[app_id] = {
+                          "id": app_id,
+                          "name": (item.get("name") if isinstance(item, dict) else None) or repo_info.get("name") or full_name,
+                          "tagline": (item.get("tagline") if isinstance(item, dict) else None) or repo_info.get("description") or "",
+                          "category": (item.get("category") if isinstance(item, dict) else None) or "Участник",
+                          "version": rel.get("tag_name", ""),
+                          "published_at": rel.get("published_at") or rel.get("created_at"),
+                          "source": "community",
+                          "repo_full_name": full_name,
+                          "release_url": rel.get("html_url"),
+                          "author": {
+                              "username": owner.get("login", ""),
+                              "display_name": owner.get("login", ""),
+                              "avatar_url": owner.get("avatar_url", ""),
+                              "profile_url": owner.get("html_url", ""),
+                          },
+                          "notes": rel.get("body") or "",
+                          "downloads": downloads,
+                      }
+                  except Exception as exc:
+                      print(f"Warn: failed to fetch static friend repo {full_name}: {exc}")
+
+          if apps:
+              os.makedirs("public", exist_ok=True)
+              catalog_list = sorted(apps.values(), key=lambda x: x.get("published_at") or "", reverse=True)
+              with open("public/catalog.json", "w", encoding="utf-8") as f:
+                  json.dump(catalog_list, f, ensure_ascii=False, indent=2)
+              print(f"Wrote {len(catalog_list)} apps to public/catalog.json")
+          else:
+              print("No qualifying releases found; keeping existing public/catalog.json unchanged.")
+
+          # Optional: refresh cached_release in Supabase + keep free project alive
+          sb_url = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+          sb_key = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
+          if sb_url and sb_key:
+              try:
+                  headers = {
+                      "apikey": sb_key,
+                      "Authorization": f"Bearer {sb_key}",
+                      "Content-Type": "application/json",
+                  }
+                  req = urllib.request.Request(f"{sb_url}/rest/v1/repos?select=id,repo_full_name", headers=headers)
+                  rows = json.loads(urllib.request.urlopen(req, timeout=15).read().decode("utf-8"))
+                  print(f"Supabase keepalive ok: found {len(rows)} tracked repos")
+                  for row in rows:
+                      try:
+                          rel = gh_api_json(f"repos/{row['repo_full_name']}/releases/latest")
+                          payload = {
+                              "cached_release": {
+                                  "version": rel.get("tag_name", ""),
+                                  "published_at": rel.get("published_at") or rel.get("created_at"),
+                                  "release_url": rel.get("html_url", ""),
+                                  "notes": rel.get("body") or "",
+                                  "downloads": extract_downloads(rel.get("assets", [])),
+                                  "fetched_at": datetime.now(timezone.utc).isoformat(),
+                              }
+                          }
+                          patch_req = urllib.request.Request(
+                              f"{sb_url}/rest/v1/repos?id=eq.{urllib.parse.quote(row['id'])}",
+                              data=json.dumps(payload).encode("utf-8"),
+                              headers=headers,
+                              method="PATCH",
+                          )
+                          urllib.request.urlopen(patch_req, timeout=15).read()
+                      except Exception as exc:
+                          print(f"Warn: failed refreshing Supabase repo {row['repo_full_name']}: {exc}")
+              except Exception as exc:
+                  print(f"Warn: Supabase sync failed: {exc}")
+          EOF
+
+      - name: Commit updated catalog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/catalog.json
+          git diff --staged --quiet || (git commit -m "chore: update catalog.json" && git push)
