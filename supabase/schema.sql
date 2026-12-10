@@ -1,6 +1,50 @@
--- Estate Market: схема базы данных Supabase (PostgreSQL + RLS)
+-- Estate Market: схема базы данных Supabase (PostgreSQL + RLS + Whitelist)
 -- Скопируйте весь этот файл и выполните в Supabase Dashboard -> SQL Editor -> New query -> Run
 
+-- 1. Белый список разрешённых разработчиков (добавлять друзей можно прямо в Table Editor -> allowed_devs)
+create table if not exists public.allowed_devs (
+  github_username text primary key,
+  note text,
+  added_at timestamptz not null default now()
+);
+
+alter table public.allowed_devs enable row level security;
+
+-- Добавляем владельца магазина в белый список (ники друзей добавляйте сюда же в нижнем регистре)
+insert into public.allowed_devs (github_username, note)
+values ('council-estate', 'Владелец архива')
+on conflict (github_username) do nothing;
+
+-- Вспомогательные функции для RLS
+create or replace function public.current_github_username()
+returns text
+language sql
+stable
+as $$
+  select lower(
+    coalesce(
+      auth.jwt() -> 'user_metadata' ->> 'user_name',
+      auth.jwt() -> 'user_metadata' ->> 'preferred_username',
+      ''
+    )
+  );
+$$;
+
+create or replace function public.is_allowed_dev()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1
+    from public.allowed_devs
+    where lower(github_username) = public.current_github_username()
+  );
+$$;
+
+-- 2. Основная таблица подключённых репозиториев
 create table if not exists public.repos (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
@@ -16,7 +60,6 @@ create table if not exists public.repos (
   unique (user_id, repo_full_name)
 );
 
--- Если таблица уже существовала без cached_release — добавим колонку безопасно
 alter table public.repos
   add column if not exists cached_release jsonb;
 
@@ -25,27 +68,46 @@ create index if not exists idx_repos_public_created
 
 alter table public.repos enable row level security;
 
--- Удаляем старые политики при повторном запуске скрипта
+-- Явные права API
+grant usage on schema public to anon, authenticated;
+grant select on table public.repos to anon;
+grant select, insert, update, delete on table public.repos to authenticated;
+grant execute on function public.current_github_username() to anon, authenticated;
+grant execute on function public.is_allowed_dev() to anon, authenticated;
+
+-- Политики доступа (RLS)
 drop policy if exists "Read public or own repos" on public.repos;
 drop policy if exists "Insert own repos" on public.repos;
 drop policy if exists "Update own repos" on public.repos;
 drop policy if exists "Delete own repos" on public.repos;
 
--- Все (включая гостей без логина) читают публичные записи; владелец также видит свою личную полку
+-- Гости читают только публичные записи из каталога; владелец видит и свою личную полку
 create policy "Read public or own repos"
   on public.repos for select
   using (is_public = true or auth.uid() = user_id);
 
--- Авторизованные пользователи добавляют только записи со своим user_id
+-- Добавлять могут ТОЛЬКО участники из белого списка allowed_devs и ТОЛЬКО свои репозитории
 create policy "Insert own repos"
   on public.repos for insert
-  with check (auth.uid() = user_id);
+  with check (
+    auth.uid() = user_id
+    and public.is_allowed_dev()
+    and lower(dev_username) = public.current_github_username()
+    and lower(split_part(repo_full_name, '/', 1)) = public.current_github_username()
+  );
 
--- Обновлять и удалять можно только свои записи
+-- Обновлять могут только свои записи участники из белого списка
 create policy "Update own repos"
   on public.repos for update
-  using (auth.uid() = user_id);
+  using (auth.uid() = user_id and public.is_allowed_dev())
+  with check (
+    auth.uid() = user_id
+    and public.is_allowed_dev()
+    and lower(dev_username) = public.current_github_username()
+    and lower(split_part(repo_full_name, '/', 1)) = public.current_github_username()
+  );
 
+-- Удалять можно только свои записи
 create policy "Delete own repos"
   on public.repos for delete
   using (auth.uid() = user_id);

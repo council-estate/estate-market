@@ -204,9 +204,10 @@ jobs:
               try:
                   headers = {
                       "apikey": sb_key,
-                      "Authorization": f"Bearer {sb_key}",
                       "Content-Type": "application/json",
                   }
+                  if not sb_key.startswith("sb_"):
+                      headers["Authorization"] = f"Bearer {sb_key}"
                   req = urllib.request.Request(f"{sb_url}/rest/v1/repos?select=id,repo_full_name", headers=headers)
                   rows = json.loads(urllib.request.urlopen(req, timeout=15).read().decode("utf-8"))
                   print(f"Supabase keepalive ok: found {len(rows)} tracked repos")

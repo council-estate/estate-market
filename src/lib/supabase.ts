@@ -127,7 +127,14 @@ export async function saveUserRepo(payload: UpsertRepoPayload): Promise<Supabase
     .select()
     .single();
 
-  if (error) throw new Error(error.message);
+  if (error) {
+    if (error.message.toLowerCase().includes('row-level security')) {
+      throw new Error(
+        'Ваш GitHub-аккаунт не добавлен в белый список участников архива (allowed_devs).'
+      );
+    }
+    throw new Error(error.message);
+  }
   return data as SupabaseRepoRow;
 }
 
