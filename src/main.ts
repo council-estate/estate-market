@@ -339,7 +339,7 @@ function render(): void {
 
       <footer class="border-t border-[var(--border)] bbs-chrome mt-8">
         <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2 font-mono-bbs text-[11px] text-[var(--text-muted)]">
-          <span>ESTATE.MARKET BBS // ПРЯМАЯ РАЗДАЧА С GITHUB RELEASES</span>
+          <span>ESTATE.MARKET BBS // ПРЯМАЯ РАЗДАЧА С GITHUB RELEASES // FUCK U WE'RE IN AN ESTATE</span>
           <span>PWA + OFFLINE CACHE · NO TRACKERS · ZERO SERVER</span>
         </div>
       </footer>
