@@ -1,5 +1,37 @@
 [
   {
+    "id": "bmw-e81-id6-launcher",
+    "name": "BMW E81 ID6 Launcher v2.0.1",
+    "tagline": "need to fix max cpu freq after rear view cam activation",
+    "category": null,
+    "version": "v2.0.1",
+    "published_at": "2026-12-10T22:45:39Z",
+    "source": "official",
+    "repo_full_name": "council-estate/estate-market",
+    "release_url": "https://github.com/council-estate/estate-market/releases/tag/bmw-e81-id6-launcher-v2.0.1",
+    "author": {
+      "username": "council-estate",
+      "display_name": "council-estate",
+      "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
+      "profile_url": "https://github.com/council-estate"
+    },
+    "notes": "need to fix max cpu freq after rear view cam activation\n",
+    "downloads": {
+      "android": [
+        {
+          "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v2.0.1/bmw-id6-launcher-signed.apk",
+          "filename": "bmw-id6-launcher-signed.apk",
+          "size": 4977519,
+          "download_count": 0,
+          "sha256": "9929d28dba1cdf9e27e135f39d274b9f5ca12177451a12618596ec0ec8f3f7a1"
+        }
+      ],
+      "windows": [],
+      "linux": [],
+      "macos": []
+    }
+  },
+  {
     "id": "afk-advanced",
     "name": "Afk Advanced v1.0.0",
     "tagline": "Анти-афк с гибкой настройкой. --help в помощь",
@@ -23,7 +55,7 @@
           "url": "https://github.com/council-estate/estate-market/releases/download/afk-advanced-v1.0.0/afk_advanced.exe",
           "filename": "afk_advanced.exe",
           "size": 8772284,
-          "download_count": 0,
+          "download_count": 1,
           "sha256": "7fa399eb0f5059cffc440dda18bc5be737a12c317ef9efd020c66ac2e5cc16df"
         }
       ],
@@ -54,7 +86,7 @@
           "url": "https://github.com/council-estate/estate-market/releases/download/estate-wallet-v1.1.4/EstateWallet-v1.1.4-release.apk",
           "filename": "EstateWallet-v1.1.4-release.apk",
           "size": 35465369,
-          "download_count": 0,
+          "download_count": 2,
           "sha256": "366829fbccd549ad39bee4322e0c5cd09b1b4bb1c2a06767775f2218522de012"
         }
       ],
