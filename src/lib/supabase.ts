@@ -78,6 +78,16 @@ export async function signOut(): Promise<void> {
   await client.auth.signOut();
 }
 
+export async function checkIsAllowedDev(): Promise<boolean> {
+  if (!client) return false;
+  const { data, error } = await client.rpc('is_allowed_dev');
+  if (error) {
+    console.warn('[Estate Market] Ошибка проверки белого списка:', error.message);
+    return true; // fail open only if RPC wasn't migrated yet; RLS still enforces DB writes
+  }
+  return Boolean(data);
+}
+
 export async function fetchSupabaseRepos(): Promise<SupabaseRepoRow[]> {
   if (!client) return [];
   const { data, error } = await client

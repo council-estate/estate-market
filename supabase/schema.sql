@@ -111,3 +111,48 @@ create policy "Update own repos"
 create policy "Delete own repos"
   on public.repos for delete
   using (auth.uid() = user_id);
+
+-- 3. Auth Hook "Before User Created": запрещает даже регистрацию/логин людей не из allowed_devs
+-- Включается в Supabase Dashboard -> Authentication -> Hooks -> Before User Created -> public.hook_restrict_signup
+create or replace function public.hook_restrict_signup(event jsonb)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  gh_username text;
+  is_allowed boolean;
+begin
+  gh_username := lower(
+    coalesce(
+      event -> 'user' -> 'user_metadata' ->> 'user_name',
+      event -> 'user' -> 'user_metadata' ->> 'preferred_username',
+      event -> 'user' -> 'user_metadata' ->> 'login',
+      ''
+    )
+  );
+
+  select exists (
+    select 1
+    from public.allowed_devs
+    where lower(github_username) = gh_username
+  ) into is_allowed;
+
+  if not is_allowed then
+    return jsonb_build_object(
+      'error', jsonb_build_object(
+        'http_code', 403,
+        'message', 'Доступ разрешён только участникам из белого списка.'
+      )
+    );
+  end if;
+
+  return '{}'::jsonb;
+end;
+$$;
+
+grant usage on schema public to supabase_auth_admin;
+grant select on table public.allowed_devs to supabase_auth_admin;
+grant execute on function public.hook_restrict_signup(jsonb) to supabase_auth_admin;
+revoke execute on function public.hook_restrict_signup(jsonb) from authenticated, anon, public;

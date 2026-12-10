@@ -11,6 +11,7 @@ import {
 } from './lib/github';
 import { detectClientOS, isPlatformId } from './lib/platforms';
 import {
+  checkIsAllowedDev,
   deleteUserRepo,
   getCurrentUser,
   isSupabaseConfigured,
@@ -816,21 +817,58 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
   });
 }
 
+function consumeOAuthErrorFromUrl(): string | null {
+  const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  const queryParams = new URLSearchParams(window.location.search);
+  const desc =
+    hashParams.get('error_description') ||
+    queryParams.get('error_description') ||
+    hashParams.get('error') ||
+    queryParams.get('error');
+  if (!desc) return null;
+
+  queryParams.delete('error');
+  queryParams.delete('error_code');
+  queryParams.delete('error_description');
+  const qs = queryParams.toString();
+  window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`);
+  return desc.replace(/\+/g, ' ');
+}
+
+async function enforceWhitelistSession(user: AuthUserProfile | null): Promise<AuthUserProfile | null> {
+  if (!user) return null;
+  const allowed = await checkIsAllowedDev();
+  if (!allowed) {
+    await signOut();
+    showToast(`Доступ закрыт: @${user.username} не в белом списке`);
+    return null;
+  }
+  return user;
+}
+
 async function bootstrap(): Promise<void> {
   render();
   void initTelegramMiniAppIfNeeded();
 
+  const oauthErr = consumeOAuthErrorFromUrl();
+  if (oauthErr) {
+    showToast(oauthErr);
+  }
+
   if (state.supabaseReady) {
-    state.user = await getCurrentUser();
+    state.user = await enforceWhitelistSession(await getCurrentUser());
     onAuthChange((nextUser) => {
-      const prevId = state.user?.id || null;
-      const nextId = nextUser?.id || null;
-      state.user = nextUser;
-      if (prevId !== nextId) {
-        void refreshCatalog(false);
-      } else {
-        render();
-      }
+      void (async () => {
+        const verified = await enforceWhitelistSession(nextUser);
+        const prevId = state.user?.id || null;
+        const nextId = verified?.id || null;
+        state.user = verified;
+        if (prevId !== nextId) {
+          await refreshCatalog(false);
+        } else {
+          render();
+        }
+      })();
     });
   }
 

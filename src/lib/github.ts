@@ -41,6 +41,7 @@ interface GitHubApiRelease {
     browser_download_url: string;
     size: number;
     download_count: number;
+    digest?: string | null;
   }>;
 }
 
@@ -109,12 +110,16 @@ export function parseReleaseAssets(
   for (const a of assets || []) {
     const platform = matchAssetPlatform(a.name);
     if (!platform) continue;
+    let sha256: string | null = null;
+    if (a.digest && a.digest.toLowerCase().startsWith('sha256:')) {
+      sha256 = a.digest.slice(7).trim().toLowerCase();
+    }
     downloads[platform].push({
       url: a.browser_download_url,
       filename: a.name,
       size: a.size,
       download_count: a.download_count,
-      sha256: null,
+      sha256,
     });
     count++;
   }
