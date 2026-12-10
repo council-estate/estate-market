@@ -3,7 +3,7 @@ import './styles.css';
 import type { ActiveFilter, AppEntry, AuthUserProfile, PlatformId } from './types';
 import { cycleAnsiMode, initAnsiBackground, type AnsiBgMode } from './lib/ansiBg';
 import { loadFullCatalog } from './lib/catalog';
-import { escapeHtml } from './lib/format';
+import { escapeHtml, stripVersionFromTitle } from './lib/format';
 import {
   clearReleaseCache,
   fetchOwnedPublicRepos,
@@ -422,7 +422,10 @@ async function runRepoInspection(repoText: string): Promise<void> {
     state.addRepoState.inspection = inspection;
     state.addRepoState.repoInput = inspection.repoFullName;
     if (!state.addRepoState.customTitle) {
-      state.addRepoState.customTitle = inspection.repoName;
+      state.addRepoState.customTitle = stripVersionFromTitle(
+        inspection.repoName,
+        inspection.repoName
+      );
     }
     if (!state.addRepoState.tagline && inspection.repoDescription) {
       state.addRepoState.tagline = inspection.repoDescription;

@@ -112,6 +112,32 @@ jobs:
                       return clean[:140]
               return ""
 
+          def strip_version_from_title(raw, fallback=""):
+              text = (raw or "").strip()
+              if not text:
+                  return fallback
+              text = re.sub(
+                  r"[\s\-—–:|/]*[\(\[]\s*(?:v\d+(?:\.\d+)*|\d+\.\d+(?:\.\d+)*)(?:-[0-9a-zA-Z.+]+)?\s*[\)\]]",
+                  " ",
+                  text,
+                  flags=re.IGNORECASE,
+              )
+              text = re.sub(
+                  r"(?:^|[\s\-—–:|/]+)v\d+(?:\.\d+)*(?:-[0-9a-zA-Z.+]+)?(?=$|[\s\-—–:|/]+)",
+                  " ",
+                  text,
+                  flags=re.IGNORECASE,
+              )
+              text = re.sub(
+                  r"(?:^|[\s\-—–:|/]+)\d+\.\d+(?:\.\d+)*(?:-[0-9a-zA-Z.+]+)?(?=$|[\s\-—–:|/]+)",
+                  " ",
+                  text,
+                  flags=re.IGNORECASE,
+              )
+              text = re.sub(r"^[\s\-—–:|/]+|[\s\-—–:|/]+$", "", text)
+              text = re.sub(r"\s{2,}", " ", text).strip()
+              return text or fallback or (raw or "").strip()
+
           # Load optional metadata overrides (apps-meta.json)
           apps_meta = {}
           if os.path.exists("apps-meta.json"):
@@ -145,7 +171,7 @@ jobs:
               author = rel.get("author") or {}
               apps[slug] = {
                   "id": slug,
-                  "name": meta.get("name") or rel.get("name") or slug,
+                  "name": strip_version_from_title(meta.get("name") or rel.get("name") or slug, slug),
                   "tagline": meta.get("tagline") or fallback_tagline(rel.get("body")),
                   "category": meta.get("category"),
                   "version": version,
@@ -186,7 +212,10 @@ jobs:
                       app_id = "gh-" + re.sub(r"[^a-z0-9]+", "-", full_name.lower()).strip("-")
                       apps[app_id] = {
                           "id": app_id,
-                          "name": (item.get("name") if isinstance(item, dict) else None) or repo_info.get("name") or full_name,
+                          "name": strip_version_from_title(
+                              (item.get("name") if isinstance(item, dict) else None) or repo_info.get("name") or full_name,
+                              repo_info.get("name") or full_name,
+                          ),
                           "tagline": (item.get("tagline") if isinstance(item, dict) else None) or repo_info.get("description") or "",
                           "category": (item.get("category") if isinstance(item, dict) else None) or "Участник",
                           "version": rel.get("tag_name", ""),

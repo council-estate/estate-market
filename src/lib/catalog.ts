@@ -4,6 +4,7 @@ import type {
   RawCatalogEntry,
   SupabaseRepoRow,
 } from '../types';
+import { stripVersionFromTitle } from './format';
 import { fetchLatestRelease } from './github';
 import { createEmptyDownloads, normalizeDownloads } from './platforms';
 import { fetchSupabaseRepos, updateRepoCachedRelease } from './supabase';
@@ -26,7 +27,7 @@ export async function fetchStaticCatalog(): Promise<AppEntry[]> {
 
   return raw.map((item) => ({
     id: item.id,
-    name: item.name || item.id,
+    name: stripVersionFromTitle(item.name || item.id, item.id),
     tagline: item.tagline || '',
     category: item.category,
     version: item.version,
@@ -60,7 +61,7 @@ async function resolveSupabaseRepoToApp(
 
   const base: Omit<AppEntry, 'version' | 'published_at' | 'notes' | 'downloads'> = {
     id: appId,
-    name: row.custom_title || repoShortName,
+    name: stripVersionFromTitle(row.custom_title || repoShortName, repoShortName),
     tagline: row.tagline || `Репозиторий ${row.repo_full_name}`,
     category: row.is_public ? 'Сообщество' : 'Личная полка',
     source: row.is_public ? 'community' : 'personal',

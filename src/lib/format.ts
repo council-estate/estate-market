@@ -104,3 +104,37 @@ export function formatDownloadCount(n: number): string {
 export function padRight(str: string, length: number): string {
   return str.length >= length ? str : str + ' '.repeat(length - str.length);
 }
+
+/**
+ * Strips version mentions like "v1.2.3", "(v1.2.3)", "- 1.2.3-beta.1" from app display titles.
+ * Keeps legitimate numbers like "2048" or "TrackMon 3D" intact.
+ */
+export function stripVersionFromTitle(raw: string, fallback = ''): string {
+  let text = (raw || '').trim();
+  if (!text) return fallback;
+
+  // Remove bracketed/parenthesized versions: (v1.2.3), [1.2.3-beta], (v2)
+  text = text.replace(
+    /[\s\-—–:|/]*[\(\[]\s*(?:v\d+(?:\.\d+)*|\d+\.\d+(?:\.\d+)*)(?:-[0-9a-zA-Z.+]+)?\s*[\)\]]/gi,
+    ' '
+  );
+
+  // Remove standalone or separator-prefixed v-versions: v1.2.3, -v1.2.3, v2, v1.0.0-rc.1
+  text = text.replace(
+    /(?:^|[\s\-—–:|/]+)v\d+(?:\.\d+)*(?:-[0-9a-zA-Z.+]+)?(?=$|[\s\-—–:|/]+)/gi,
+    ' '
+  );
+
+  // Remove dotted numeric versions without "v": 1.2.3, 1.2, 1.2.3-beta.1
+  text = text.replace(
+    /(?:^|[\s\-—–:|/]+)\d+\.\d+(?:\.\d+)*(?:-[0-9a-zA-Z.+]+)?(?=$|[\s\-—–:|/]+)/gi,
+    ' '
+  );
+
+  text = text
+    .replace(/^[\s\-—–:|/]+|[\s\-—–:|/]+$/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+
+  return text || fallback || raw.trim();
+}
