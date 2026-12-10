@@ -1,5 +1,37 @@
 [
   {
+    "id": "afk-advanced",
+    "name": "afk-advanced-v1.0.0",
+    "tagline": "Анти-афк с гибкой настройкой. --help в помощь",
+    "category": null,
+    "version": "v1.0.0",
+    "published_at": "2026-12-10T22:04:40Z",
+    "source": "official",
+    "repo_full_name": "council-estate/estate-market",
+    "release_url": "https://github.com/council-estate/estate-market/releases/tag/afk-advanced-v1.0.0",
+    "author": {
+      "username": "council-estate",
+      "display_name": "council-estate",
+      "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
+      "profile_url": "https://github.com/council-estate"
+    },
+    "notes": "Анти-афк с гибкой настройкой. --help в помощь",
+    "downloads": {
+      "android": [],
+      "windows": [
+        {
+          "url": "https://github.com/council-estate/estate-market/releases/download/afk-advanced-v1.0.0/afk_advanced.exe",
+          "filename": "afk_advanced.exe",
+          "size": 8772284,
+          "download_count": 0,
+          "sha256": "7fa399eb0f5059cffc440dda18bc5be737a12c317ef9efd020c66ac2e5cc16df"
+        }
+      ],
+      "linux": [],
+      "macos": []
+    }
+  },
+  {
     "id": "estate-wallet",
     "name": "Estate Wallet v1.1.4",
     "tagline": "Добавлены новые бренды",
