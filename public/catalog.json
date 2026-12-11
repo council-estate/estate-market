@@ -1,7 +1,39 @@
 [
   {
+    "id": "estate-wallet",
+    "name": "Estate Wallet",
+    "tagline": "ye b dthcbz",
+    "category": null,
+    "version": "v1.1.6",
+    "published_at": "2026-12-11T11:32:04Z",
+    "source": "official",
+    "repo_full_name": "council-estate/estate-market",
+    "release_url": "https://github.com/council-estate/estate-market/releases/tag/estate-wallet-v1.1.6",
+    "author": {
+      "username": "council-estate",
+      "display_name": "council-estate",
+      "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
+      "profile_url": "https://github.com/council-estate"
+    },
+    "notes": "- ye b dthcbz\n- пивная лицензия\n- pivo 2\n",
+    "downloads": {
+      "android": [
+        {
+          "url": "https://github.com/council-estate/estate-market/releases/download/estate-wallet-v1.1.6/EstateWallet-v1.1.6-release.apk",
+          "filename": "EstateWallet-v1.1.6-release.apk",
+          "size": 35466961,
+          "download_count": 0,
+          "sha256": "8d074e9928eb745f70045b1a6355596f900d0f260b7d793733fd497b562074ca"
+        }
+      ],
+      "windows": [],
+      "linux": [],
+      "macos": []
+    }
+  },
+  {
     "id": "bmw-e81-id6-launcher",
-    "name": "BMW E81 ID6 Launcher v2.0.1",
+    "name": "BMW E81 ID6 Launcher",
     "tagline": "need to fix max cpu freq after rear view cam activation",
     "category": null,
     "version": "v2.0.1",
@@ -22,7 +54,7 @@
           "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v2.0.1/bmw-id6-launcher-signed.apk",
           "filename": "bmw-id6-launcher-signed.apk",
           "size": 4977519,
-          "download_count": 0,
+          "download_count": 1,
           "sha256": "9929d28dba1cdf9e27e135f39d274b9f5ca12177451a12618596ec0ec8f3f7a1"
         }
       ],
@@ -33,7 +65,7 @@
   },
   {
     "id": "afk-advanced",
-    "name": "Afk Advanced v1.0.0",
+    "name": "Afk Advanced",
     "tagline": "Анти-афк с гибкой настройкой. --help в помощь",
     "category": null,
     "version": "v1.0.0",
@@ -59,38 +91,6 @@
           "sha256": "7fa399eb0f5059cffc440dda18bc5be737a12c317ef9efd020c66ac2e5cc16df"
         }
       ],
-      "linux": [],
-      "macos": []
-    }
-  },
-  {
-    "id": "estate-wallet",
-    "name": "Estate Wallet v1.1.4",
-    "tagline": "Добавлены новые бренды",
-    "category": null,
-    "version": "v1.1.4",
-    "published_at": "2026-12-10T22:00:32Z",
-    "source": "official",
-    "repo_full_name": "council-estate/estate-market",
-    "release_url": "https://github.com/council-estate/estate-market/releases/tag/estate-wallet-v1.1.4",
-    "author": {
-      "username": "council-estate",
-      "display_name": "council-estate",
-      "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
-      "profile_url": "https://github.com/council-estate"
-    },
-    "notes": "Добавлены новые бренды\n",
-    "downloads": {
-      "android": [
-        {
-          "url": "https://github.com/council-estate/estate-market/releases/download/estate-wallet-v1.1.4/EstateWallet-v1.1.4-release.apk",
-          "filename": "EstateWallet-v1.1.4-release.apk",
-          "size": 35465369,
-          "download_count": 2,
-          "sha256": "366829fbccd549ad39bee4322e0c5cd09b1b4bb1c2a06767775f2218522de012"
-        }
-      ],
-      "windows": [],
       "linux": [],
       "macos": []
     }
