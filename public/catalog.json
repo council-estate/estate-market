@@ -2,28 +2,28 @@
   {
     "id": "estate-wallet",
     "name": "Estate Wallet",
-    "tagline": "ye b dthcbz",
+    "tagline": "UI/UX improvements",
     "category": null,
-    "version": "v1.1.6",
-    "published_at": "2026-12-11T11:32:04Z",
+    "version": "v1.1.7",
+    "published_at": "2026-12-11T12:16:23Z",
     "source": "official",
     "repo_full_name": "council-estate/estate-market",
-    "release_url": "https://github.com/council-estate/estate-market/releases/tag/estate-wallet-v1.1.6",
+    "release_url": "https://github.com/council-estate/estate-market/releases/tag/estate-wallet-v1.1.7",
     "author": {
       "username": "council-estate",
       "display_name": "council-estate",
       "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
       "profile_url": "https://github.com/council-estate"
     },
-    "notes": "- ye b dthcbz\n- пивная лицензия\n- pivo 2\n",
+    "notes": "UI/UX improvements\n",
     "downloads": {
       "android": [
         {
-          "url": "https://github.com/council-estate/estate-market/releases/download/estate-wallet-v1.1.6/EstateWallet-v1.1.6-release.apk",
-          "filename": "EstateWallet-v1.1.6-release.apk",
-          "size": 35466961,
+          "url": "https://github.com/council-estate/estate-market/releases/download/estate-wallet-v1.1.7/EstateWallet-v1.1.7-release.apk",
+          "filename": "EstateWallet-v1.1.7-release.apk",
+          "size": 35532497,
           "download_count": 0,
-          "sha256": "8d074e9928eb745f70045b1a6355596f900d0f260b7d793733fd497b562074ca"
+          "sha256": "924120f6ea1cf2b6d8aacd82169832b4c6ef81990c69e4e796f5d9cea5cd507f"
         }
       ],
       "windows": [],
