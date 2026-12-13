@@ -1,5 +1,37 @@
 [
   {
+    "id": "proxy-disabler",
+    "name": "Proxy Disabler",
+    "tagline": "sdfsdfsdff",
+    "category": null,
+    "version": "v1.0.2",
+    "published_at": "2026-12-13T22:32:34Z",
+    "source": "official",
+    "repo_full_name": "council-estate/estate-market",
+    "release_url": "https://github.com/council-estate/estate-market/releases/tag/proxy-disabler-v1.0.2",
+    "author": {
+      "username": "council-estate",
+      "display_name": "council-estate",
+      "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
+      "profile_url": "https://github.com/council-estate"
+    },
+    "notes": "- sdfsdfsdff\n",
+    "downloads": {
+      "android": [
+        {
+          "url": "https://github.com/council-estate/estate-market/releases/download/proxy-disabler-v1.0.2/ProxyDisabler-v1.0.1-release.apk",
+          "filename": "ProxyDisabler-v1.0.1-release.apk",
+          "size": 2390261,
+          "download_count": 0,
+          "sha256": "b0a57bba0f3cfb627f0196eeadbad69e46db4ec8396a5111d3523cf5b1a8896d"
+        }
+      ],
+      "windows": [],
+      "linux": [],
+      "macos": []
+    }
+  },
+  {
     "id": "bmw-e81-id6-launcher",
     "name": "BMW E81 ID6 Launcher",
     "tagline": "bugfix",
@@ -22,7 +54,7 @@
           "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v2.1.2/bmw-id6-launcher-signed.apk",
           "filename": "bmw-id6-launcher-signed.apk",
           "size": 5030845,
-          "download_count": 0,
+          "download_count": 2,
           "sha256": "547c09724e20852907cead64762697fa1a656fcbd5380dade12307a8acc57666"
         }
       ],
