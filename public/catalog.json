@@ -2,28 +2,28 @@
   {
     "id": "proxy-disabler",
     "name": "Proxy Disabler",
-    "tagline": "sdfsdfsdff",
+    "tagline": "bugfix))",
     "category": null,
-    "version": "v1.0.2",
-    "published_at": "2026-12-13T22:32:34Z",
+    "version": "v1.0.3",
+    "published_at": "2026-12-13T22:49:17Z",
     "source": "official",
     "repo_full_name": "council-estate/estate-market",
-    "release_url": "https://github.com/council-estate/estate-market/releases/tag/proxy-disabler-v1.0.2",
+    "release_url": "https://github.com/council-estate/estate-market/releases/tag/proxy-disabler-v1.0.3",
     "author": {
       "username": "council-estate",
       "display_name": "council-estate",
       "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
       "profile_url": "https://github.com/council-estate"
     },
-    "notes": "- sdfsdfsdff\n",
+    "notes": "- bugfix))\n",
     "downloads": {
       "android": [
         {
-          "url": "https://github.com/council-estate/estate-market/releases/download/proxy-disabler-v1.0.2/ProxyDisabler-v1.0.1-release.apk",
-          "filename": "ProxyDisabler-v1.0.1-release.apk",
-          "size": 2390261,
+          "url": "https://github.com/council-estate/estate-market/releases/download/proxy-disabler-v1.0.3/ProxyDisabler-v1.0.2-release.apk",
+          "filename": "ProxyDisabler-v1.0.2-release.apk",
+          "size": 2391961,
           "download_count": 0,
-          "sha256": "b0a57bba0f3cfb627f0196eeadbad69e46db4ec8396a5111d3523cf5b1a8896d"
+          "sha256": "b8afbbb894109a6fc6b8ce122b4d99135ac1abe51b870de51a6d23c3554ce888"
         }
       ],
       "windows": [],
