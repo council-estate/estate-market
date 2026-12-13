@@ -138,3 +138,43 @@ export function stripVersionFromTitle(raw: string, fallback = ''): string {
 
   return text || fallback || raw.trim();
 }
+
+export interface ParsedReleaseBody {
+  description: string | null;
+  category: string | null;
+  notes: string;
+}
+
+/**
+ * Extracts optional <!-- desc: ... --> and <!-- category: ... --> metadata markers
+ * from a GitHub Release body and returns the clean changelog markdown.
+ */
+export function parseReleaseBodyMeta(rawBody: string): ParsedReleaseBody {
+  let body = rawBody || '';
+  let description: string | null = null;
+  let category: string | null = null;
+
+  body = body.replace(
+    /<!--\s*(?:desc|description)\s*:\s*([\s\S]*?)\s*-->/gi,
+    (_m, val: string) => {
+      const cleaned = val.trim();
+      if (cleaned && !description) description = cleaned;
+      return '';
+    }
+  );
+
+  body = body.replace(
+    /<!--\s*category\s*:\s*([\s\S]*?)\s*-->/gi,
+    (_m, val: string) => {
+      const cleaned = val.trim();
+      if (cleaned && !category) category = cleaned;
+      return '';
+    }
+  );
+
+  return {
+    description,
+    category,
+    notes: body.trim(),
+  };
+}

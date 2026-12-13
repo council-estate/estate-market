@@ -76,6 +76,8 @@ export interface CachedReleasePayload {
   version: string;
   published_at: string;
   release_url: string;
+  description?: string | null;
+  category?: string | null;
   notes: string;
   downloads: Record<PlatformId, ReleaseAsset[]>;
   fetched_at: string;

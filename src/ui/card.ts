@@ -165,7 +165,7 @@ export function renderAppCard({ app, detectedOS, updateStatus, index }: AppCardP
           </div>
 
           <p class="mt-2 text-sm text-[var(--text-muted)] leading-relaxed line-clamp-2 min-h-[2.6rem]">
-            ${escapeHtml(app.tagline || app.fetch_error || 'Релиз без краткого описания.')}
+            ${escapeHtml(app.tagline || app.fetch_error || 'Описание не указано.')}
           </p>
 
           <!-- Developer Attribution & Telemetry Row -->

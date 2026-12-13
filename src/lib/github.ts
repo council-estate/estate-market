@@ -1,4 +1,5 @@
 import type { CachedReleasePayload, PlatformId, ReleaseAsset } from '../types';
+import { parseReleaseBodyMeta } from './format';
 import { createEmptyDownloads, matchAssetPlatform } from './platforms';
 
 const RELEASE_CACHE_PREFIX = 'em_gh_rel_v1:';
@@ -157,12 +158,31 @@ export async function fetchLatestRelease(
 
   const data = (await res.json()) as GitHubApiRelease;
   const { downloads } = parseReleaseAssets(data.assets);
+  const parsedBody = parseReleaseBodyMeta(data.body || '');
+
+  let notes = parsedBody.notes;
+  if (!notes && data.tag_name) {
+    try {
+      const commitRes = await fetch(
+        `https://api.github.com/repos/${repoFullName}/commits/${encodeURIComponent(data.tag_name)}`,
+        { headers: buildHeaders(providerToken) }
+      );
+      if (commitRes.ok) {
+        const commitData = (await commitRes.json()) as { commit?: { message?: string } };
+        notes = (commitData.commit?.message || '').trim();
+      }
+    } catch {
+      // ignore commit fallback errors
+    }
+  }
 
   const payload: CachedReleasePayload = {
     version: data.tag_name,
     published_at: data.published_at,
     release_url: data.html_url,
-    notes: data.body || '',
+    description: parsedBody.description,
+    category: parsedBody.category,
+    notes,
     downloads,
     fetched_at: new Date().toISOString(),
   };

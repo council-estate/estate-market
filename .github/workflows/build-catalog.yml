@@ -105,12 +105,47 @@ jobs:
           def has_any_binary(downloads):
               return any(len(v) > 0 for v in downloads.values())
 
-          def fallback_tagline(body):
-              for line in (body or "").splitlines():
-                  clean = line.strip().lstrip("#>-* ").strip()
-                  if clean:
-                      return clean[:140]
-              return ""
+          def parse_release_body_meta(raw_body):
+              body = raw_body or ""
+              desc = None
+              category = None
+
+              def _extract_desc(m):
+                  nonlocal desc
+                  val = m.group(1).strip()
+                  if val and not desc:
+                      desc = val
+                  return ""
+
+              def _extract_cat(m):
+                  nonlocal category
+                  val = m.group(1).strip()
+                  if val and not category:
+                      category = val
+                  return ""
+
+              body = re.sub(
+                  r"<!--\s*(?:desc|description)\s*:\s*([\s\S]*?)\s*-->",
+                  _extract_desc,
+                  body,
+                  flags=re.IGNORECASE,
+              )
+              body = re.sub(
+                  r"<!--\s*category\s*:\s*([\s\S]*?)\s*-->",
+                  _extract_cat,
+                  body,
+                  flags=re.IGNORECASE,
+              )
+              return desc, category, body.strip()
+
+          def fetch_tag_commit_message(target_repo, tag_name):
+              if not tag_name:
+                  return ""
+              try:
+                  data = gh_api_json(f"repos/{target_repo}/commits/{urllib.parse.quote(tag_name, safe='')}")
+                  return ((data.get("commit") or {}).get("message") or "").strip()
+              except Exception:
+                  return ""
 
           def strip_version_from_title(raw, fallback=""):
               text = (raw or "").strip()
@@ -169,11 +204,14 @@ jobs:
 
               meta = apps_meta.get(slug, {}) if isinstance(apps_meta.get(slug), dict) else {}
               author = rel.get("author") or {}
+              body_desc, body_cat, clean_notes = parse_release_body_meta(rel.get("body"))
+              if not clean_notes:
+                  clean_notes = fetch_tag_commit_message(repo, tag)
               apps[slug] = {
                   "id": slug,
                   "name": strip_version_from_title(meta.get("name") or rel.get("name") or slug, slug),
-                  "tagline": meta.get("tagline") or fallback_tagline(rel.get("body")),
-                  "category": meta.get("category"),
+                  "tagline": meta.get("tagline") or body_desc or "",
+                  "category": meta.get("category") or body_cat,
                   "version": version,
                   "published_at": rel.get("published_at") or rel.get("created_at"),
                   "source": "official",
@@ -185,7 +223,7 @@ jobs:
                       "avatar_url": author.get("avatar_url", ""),
                       "profile_url": author.get("html_url", ""),
                   },
-                  "notes": rel.get("body") or "",
+                  "notes": clean_notes,
                   "downloads": downloads,
               }
 
@@ -210,14 +248,17 @@ jobs:
                           continue
                       owner = repo_info.get("owner") or {}
                       app_id = "gh-" + re.sub(r"[^a-z0-9]+", "-", full_name.lower()).strip("-")
+                      body_desc, body_cat, clean_notes = parse_release_body_meta(rel.get("body"))
+                      if not clean_notes:
+                          clean_notes = fetch_tag_commit_message(full_name, rel.get("tag_name", ""))
                       apps[app_id] = {
                           "id": app_id,
                           "name": strip_version_from_title(
                               (item.get("name") if isinstance(item, dict) else None) or repo_info.get("name") or full_name,
                               repo_info.get("name") or full_name,
                           ),
-                          "tagline": (item.get("tagline") if isinstance(item, dict) else None) or repo_info.get("description") or "",
-                          "category": (item.get("category") if isinstance(item, dict) else None) or "Участник",
+                          "tagline": (item.get("tagline") if isinstance(item, dict) else None) or body_desc or repo_info.get("description") or "",
+                          "category": (item.get("category") if isinstance(item, dict) else None) or body_cat or "Участник",
                           "version": rel.get("tag_name", ""),
                           "published_at": rel.get("published_at") or rel.get("created_at"),
                           "source": "community",
@@ -229,7 +270,7 @@ jobs:
                               "avatar_url": owner.get("avatar_url", ""),
                               "profile_url": owner.get("html_url", ""),
                           },
-                          "notes": rel.get("body") or "",
+                          "notes": clean_notes,
                           "downloads": downloads,
                       }
                   except Exception as exc:
@@ -261,12 +302,17 @@ jobs:
                   for row in rows:
                       try:
                           rel = gh_api_json(f"repos/{row['repo_full_name']}/releases/latest")
+                          body_desc, body_cat, clean_notes = parse_release_body_meta(rel.get("body"))
+                          if not clean_notes:
+                              clean_notes = fetch_tag_commit_message(row["repo_full_name"], rel.get("tag_name", ""))
                           payload = {
                               "cached_release": {
                                   "version": rel.get("tag_name", ""),
                                   "published_at": rel.get("published_at") or rel.get("created_at"),
                                   "release_url": rel.get("html_url", ""),
-                                  "notes": rel.get("body") or "",
+                                  "description": body_desc,
+                                  "category": body_cat,
+                                  "notes": clean_notes,
                                   "downloads": extract_downloads(rel.get("assets", [])),
                                   "fetched_at": datetime.now(timezone.utc).isoformat(),
                               }

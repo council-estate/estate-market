@@ -4,7 +4,7 @@ import type {
   RawCatalogEntry,
   SupabaseRepoRow,
 } from '../types';
-import { stripVersionFromTitle } from './format';
+import { parseReleaseBodyMeta, stripVersionFromTitle } from './format';
 import { fetchLatestRelease } from './github';
 import { createEmptyDownloads, normalizeDownloads } from './platforms';
 import { fetchSupabaseRepos, updateRepoCachedRelease } from './supabase';
@@ -25,29 +25,32 @@ export async function fetchStaticCatalog(): Promise<AppEntry[]> {
   const raw = (await res.json()) as RawCatalogEntry[];
   if (!Array.isArray(raw)) return [];
 
-  return raw.map((item) => ({
-    id: item.id,
-    name: stripVersionFromTitle(item.name || item.id, item.id),
-    tagline: item.tagline || '',
-    category: item.category,
-    version: item.version,
-    published_at: item.published_at,
-    source: item.source || 'official',
-    repo_full_name: item.repo_full_name,
-    release_url: item.release_url,
-    author: {
-      username: item.author?.username || 'unknown',
-      display_name: item.author?.display_name || item.author?.username || 'unknown',
-      avatar_url:
-        item.author?.avatar_url ||
-        `https://github.com/${encodeURIComponent(item.author?.username || 'ghost')}.png`,
-      profile_url:
-        item.author?.profile_url ||
-        `https://github.com/${encodeURIComponent(item.author?.username || '')}`,
-    },
-    notes: item.notes || '',
-    downloads: normalizeDownloads(item.downloads),
-  }));
+  return raw.map((item) => {
+    const parsedBody = parseReleaseBodyMeta(item.notes || '');
+    return {
+      id: item.id,
+      name: stripVersionFromTitle(item.name || item.id, item.id),
+      tagline: item.tagline || parsedBody.description || '',
+      category: item.category || parsedBody.category || undefined,
+      version: item.version,
+      published_at: item.published_at,
+      source: item.source || 'official',
+      repo_full_name: item.repo_full_name,
+      release_url: item.release_url,
+      author: {
+        username: item.author?.username || 'unknown',
+        display_name: item.author?.display_name || item.author?.username || 'unknown',
+        avatar_url:
+          item.author?.avatar_url ||
+          `https://github.com/${encodeURIComponent(item.author?.username || 'ghost')}.png`,
+        profile_url:
+          item.author?.profile_url ||
+          `https://github.com/${encodeURIComponent(item.author?.username || '')}`,
+      },
+      notes: parsedBody.notes,
+      downloads: normalizeDownloads(item.downloads),
+    };
+  });
 }
 
 async function resolveSupabaseRepoToApp(
@@ -77,6 +80,20 @@ async function resolveSupabaseRepoToApp(
     },
   };
 
+  const buildFromRelease = (rel: NonNullable<SupabaseRepoRow['cached_release']>): AppEntry => {
+    const parsedBody = parseReleaseBodyMeta(rel.notes || '');
+    return {
+      ...base,
+      tagline: row.tagline || rel.description || parsedBody.description || '',
+      category: rel.category || parsedBody.category || base.category,
+      version: rel.version,
+      published_at: rel.published_at,
+      release_url: rel.release_url || base.release_url,
+      notes: parsedBody.notes,
+      downloads: normalizeDownloads(rel.downloads),
+    };
+  };
+
   // Prefer fresh cached release from Supabase to protect guest GitHub API rate limits
   const cached = row.cached_release;
   const cacheFresh =
@@ -85,14 +102,7 @@ async function resolveSupabaseRepoToApp(
     Date.now() - Date.parse(cached.fetched_at) < SUPABASE_CACHE_MAX_AGE_MS;
 
   if (cached && !forceRefresh && (cacheFresh || !user?.providerToken)) {
-    return {
-      ...base,
-      version: cached.version,
-      published_at: cached.published_at,
-      release_url: cached.release_url || base.release_url,
-      notes: cached.notes || '',
-      downloads: normalizeDownloads(cached.downloads),
-    };
+    return buildFromRelease(cached);
   }
 
   try {
@@ -104,24 +114,10 @@ async function resolveSupabaseRepoToApp(
     if (isOwner) {
       void updateRepoCachedRelease(row.id, fresh);
     }
-    return {
-      ...base,
-      version: fresh.version,
-      published_at: fresh.published_at,
-      release_url: fresh.release_url || base.release_url,
-      notes: fresh.notes || '',
-      downloads: normalizeDownloads(fresh.downloads),
-    };
+    return buildFromRelease(fresh);
   } catch (err) {
     if (cached) {
-      return {
-        ...base,
-        version: cached.version,
-        published_at: cached.published_at,
-        release_url: cached.release_url || base.release_url,
-        notes: cached.notes || '',
-        downloads: normalizeDownloads(cached.downloads),
-      };
+      return buildFromRelease(cached);
     }
     return {
       ...base,

@@ -53,6 +53,7 @@ export function renderNfoDrawer({
     '╠════════════════════════════════════════════════════════════╣',
     `║  РЕЛИЗ     : ${app.name}`,
     `║  ВЕРСИЯ    : ${app.version} (${formatShortDateRu(app.published_at)})`,
+    ...(app.category ? [`║  КАТЕГОРИЯ : ${app.category}`] : []),
     `║  АВТОР     : ${app.author.display_name} (@${app.author.username})`,
     `║  ПЛАТФОРМЫ : ${platformNames}`,
     `║  ИСТОЧНИК  : ${sourceLabel}`,
@@ -186,6 +187,21 @@ export function renderNfoDrawer({
         <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
           <!-- Classic ASCII NFO Header -->
           <pre class="p-3 bg-[var(--bg)] border border-[var(--border)] font-mono-bbs text-[11px] sm:text-xs text-[var(--accent)] overflow-x-auto leading-snug select-all">${escapeHtml(nfoAsciiHeader)}</pre>
+
+          ${
+            app.tagline
+              ? `
+                <section class="space-y-1.5">
+                  <h3 class="font-mono-bbs text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                    ── Описание ──
+                  </h3>
+                  <p class="p-3 bg-[var(--bg)] border border-[var(--border)] text-sm text-[var(--text)] leading-relaxed m-0">
+                    ${escapeHtml(app.tagline)}
+                  </p>
+                </section>
+              `
+              : ''
+          }
 
           ${
             updateStatus.hasUpdate
