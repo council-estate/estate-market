@@ -1,5 +1,37 @@
 [
   {
+    "id": "bmw-e81-id6-launcher",
+    "name": "BMW E81 ID6 Launcher",
+    "tagline": "bugfix",
+    "category": null,
+    "version": "v2.1.1",
+    "published_at": "2026-12-13T20:37:24Z",
+    "source": "official",
+    "repo_full_name": "council-estate/estate-market",
+    "release_url": "https://github.com/council-estate/estate-market/releases/tag/bmw-e81-id6-launcher-v2.1.1",
+    "author": {
+      "username": "council-estate",
+      "display_name": "council-estate",
+      "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
+      "profile_url": "https://github.com/council-estate"
+    },
+    "notes": "- bugfix\n",
+    "downloads": {
+      "android": [
+        {
+          "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v2.1.1/bmw-id6-launcher-signed.apk",
+          "filename": "bmw-id6-launcher-signed.apk",
+          "size": 5026749,
+          "download_count": 0,
+          "sha256": "5a9e215223399668e4a1ac2d8eeaf01089d1e08ab35764e096d21bd516afa9e9"
+        }
+      ],
+      "windows": [],
+      "linux": [],
+      "macos": []
+    }
+  },
+  {
     "id": "estate-wallet",
     "name": "Estate Wallet",
     "tagline": "UI/UX improvements",
@@ -24,38 +56,6 @@
           "size": 35532497,
           "download_count": 6,
           "sha256": "924120f6ea1cf2b6d8aacd82169832b4c6ef81990c69e4e796f5d9cea5cd507f"
-        }
-      ],
-      "windows": [],
-      "linux": [],
-      "macos": []
-    }
-  },
-  {
-    "id": "bmw-e81-id6-launcher",
-    "name": "BMW E81 ID6 Launcher",
-    "tagline": "need to fix max cpu freq after rear view cam activation",
-    "category": null,
-    "version": "v2.0.1",
-    "published_at": "2026-12-10T22:45:39Z",
-    "source": "official",
-    "repo_full_name": "council-estate/estate-market",
-    "release_url": "https://github.com/council-estate/estate-market/releases/tag/bmw-e81-id6-launcher-v2.0.1",
-    "author": {
-      "username": "council-estate",
-      "display_name": "council-estate",
-      "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
-      "profile_url": "https://github.com/council-estate"
-    },
-    "notes": "need to fix max cpu freq after rear view cam activation\n",
-    "downloads": {
-      "android": [
-        {
-          "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v2.0.1/bmw-id6-launcher-signed.apk",
-          "filename": "bmw-id6-launcher-signed.apk",
-          "size": 4977519,
-          "download_count": 2,
-          "sha256": "9929d28dba1cdf9e27e135f39d274b9f5ca12177451a12618596ec0ec8f3f7a1"
         }
       ],
       "windows": [],
