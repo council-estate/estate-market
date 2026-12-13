@@ -4,7 +4,7 @@ import type {
   RawCatalogEntry,
   SupabaseRepoRow,
 } from '../types';
-import { parseReleaseBodyMeta, stripVersionFromTitle } from './format';
+import { parseReleaseBodyMeta, splitCategoryPrefix, stripVersionFromTitle } from './format';
 import { fetchLatestRelease } from './github';
 import { createEmptyDownloads, normalizeDownloads } from './platforms';
 import { fetchSupabaseRepos, updateRepoCachedRelease } from './supabase';
@@ -27,11 +27,12 @@ export async function fetchStaticCatalog(): Promise<AppEntry[]> {
 
   return raw.map((item) => {
     const parsedBody = parseReleaseBodyMeta(item.notes || '');
+    const split = splitCategoryPrefix(item.tagline || parsedBody.description || '');
     return {
       id: item.id,
       name: stripVersionFromTitle(item.name || item.id, item.id),
-      tagline: item.tagline || parsedBody.description || '',
-      category: item.category || parsedBody.category || undefined,
+      tagline: split.tagline,
+      category: item.category || parsedBody.category || split.category || undefined,
       version: item.version,
       published_at: item.published_at,
       source: item.source || 'official',
@@ -82,10 +83,11 @@ async function resolveSupabaseRepoToApp(
 
   const buildFromRelease = (rel: NonNullable<SupabaseRepoRow['cached_release']>): AppEntry => {
     const parsedBody = parseReleaseBodyMeta(rel.notes || '');
+    const split = splitCategoryPrefix(row.tagline || rel.description || parsedBody.description || '');
     return {
       ...base,
-      tagline: row.tagline || rel.description || parsedBody.description || '',
-      category: rel.category || parsedBody.category || base.category,
+      tagline: split.tagline,
+      category: rel.category || parsedBody.category || split.category || base.category,
       version: rel.version,
       published_at: rel.published_at,
       release_url: rel.release_url || base.release_url,

@@ -138,6 +138,13 @@ jobs:
               )
               return desc, category, body.strip()
 
+          def split_category_prefix(raw_tagline):
+              trimmed = (raw_tagline or "").strip()
+              m = re.match(r"^\[([^\]\r\n]{1,32})\]\s*(.*)$", trimmed)
+              if not m:
+                  return None, trimmed
+              return (m.group(1).strip() or None), m.group(2).strip()
+
           def fetch_tag_commit_message(target_repo, tag_name):
               if not tag_name:
                   return ""
@@ -207,11 +214,12 @@ jobs:
               body_desc, body_cat, clean_notes = parse_release_body_meta(rel.get("body"))
               if not clean_notes:
                   clean_notes = fetch_tag_commit_message(repo, tag)
+              prefix_cat, clean_tagline = split_category_prefix(meta.get("tagline") or body_desc or "")
               apps[slug] = {
                   "id": slug,
                   "name": strip_version_from_title(meta.get("name") or rel.get("name") or slug, slug),
-                  "tagline": meta.get("tagline") or body_desc or "",
-                  "category": meta.get("category") or body_cat,
+                  "tagline": clean_tagline,
+                  "category": meta.get("category") or body_cat or prefix_cat,
                   "version": version,
                   "published_at": rel.get("published_at") or rel.get("created_at"),
                   "source": "official",
@@ -251,14 +259,16 @@ jobs:
                       body_desc, body_cat, clean_notes = parse_release_body_meta(rel.get("body"))
                       if not clean_notes:
                           clean_notes = fetch_tag_commit_message(full_name, rel.get("tag_name", ""))
+                      raw_tagline = (item.get("tagline") if isinstance(item, dict) else None) or body_desc or repo_info.get("description") or ""
+                      prefix_cat, clean_tagline = split_category_prefix(raw_tagline)
                       apps[app_id] = {
                           "id": app_id,
                           "name": strip_version_from_title(
                               (item.get("name") if isinstance(item, dict) else None) or repo_info.get("name") or full_name,
                               repo_info.get("name") or full_name,
                           ),
-                          "tagline": (item.get("tagline") if isinstance(item, dict) else None) or body_desc or repo_info.get("description") or "",
-                          "category": (item.get("category") if isinstance(item, dict) else None) or body_cat or "Участник",
+                          "tagline": clean_tagline,
+                          "category": (item.get("category") if isinstance(item, dict) else None) or body_cat or prefix_cat or "Участник",
                           "version": rel.get("tag_name", ""),
                           "published_at": rel.get("published_at") or rel.get("created_at"),
                           "source": "community",

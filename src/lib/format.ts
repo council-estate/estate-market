@@ -178,3 +178,22 @@ export function parseReleaseBodyMeta(rawBody: string): ParsedReleaseBody {
     notes: body.trim(),
   };
 }
+
+/**
+ * Extracts an optional leading "[Category] Description" prefix from a repo description.
+ * Example: "[Утилиты] Быстрое отключение прокси" -> { category: "Утилиты", tagline: "Быстрое отключение прокси" }
+ */
+export function splitCategoryPrefix(rawTagline: string): {
+  category: string | null;
+  tagline: string;
+} {
+  const trimmed = (rawTagline || '').trim();
+  const match = trimmed.match(/^\[([^\]\r\n]{1,32})\]\s*(.*)$/);
+  if (!match) {
+    return { category: null, tagline: trimmed };
+  }
+  return {
+    category: match[1].trim() || null,
+    tagline: match[2].trim(),
+  };
+}
