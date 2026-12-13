@@ -2,28 +2,28 @@
   {
     "id": "proxy-disabler",
     "name": "Proxy Disabler",
-    "tagline": "bugfix))",
-    "category": null,
-    "version": "v1.0.3",
-    "published_at": "2026-12-13T22:49:17Z",
+    "tagline": "Приложение-прослойка для автоматизации Samsung. Отключает прокси.",
+    "category": "Утилиты",
+    "version": "v1.0.4",
+    "published_at": "2026-12-13T23:11:48Z",
     "source": "official",
     "repo_full_name": "council-estate/estate-market",
-    "release_url": "https://github.com/council-estate/estate-market/releases/tag/proxy-disabler-v1.0.3",
+    "release_url": "https://github.com/council-estate/estate-market/releases/tag/proxy-disabler-v1.0.4",
     "author": {
       "username": "council-estate",
       "display_name": "council-estate",
       "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
       "profile_url": "https://github.com/council-estate"
     },
-    "notes": "- bugfix))\n",
+    "notes": "- bugfix and market notes",
     "downloads": {
       "android": [
         {
-          "url": "https://github.com/council-estate/estate-market/releases/download/proxy-disabler-v1.0.3/ProxyDisabler-v1.0.2-release.apk",
-          "filename": "ProxyDisabler-v1.0.2-release.apk",
-          "size": 2391961,
+          "url": "https://github.com/council-estate/estate-market/releases/download/proxy-disabler-v1.0.4/ProxyDisabler-v1.0.4-release.apk",
+          "filename": "ProxyDisabler-v1.0.4-release.apk",
+          "size": 2391969,
           "download_count": 0,
-          "sha256": "b8afbbb894109a6fc6b8ce122b4d99135ac1abe51b870de51a6d23c3554ce888"
+          "sha256": "5b711d90417cf02a8f21546a188aa47537e9a1929cc065adf308b0b73b1a1c2e"
         }
       ],
       "windows": [],
@@ -34,7 +34,7 @@
   {
     "id": "bmw-e81-id6-launcher",
     "name": "BMW E81 ID6 Launcher",
-    "tagline": "bugfix",
+    "tagline": "",
     "category": null,
     "version": "v2.1.2",
     "published_at": "2026-12-13T21:45:57Z",
@@ -47,7 +47,7 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
       "profile_url": "https://github.com/council-estate"
     },
-    "notes": "- bugfix\n- bugfix\n",
+    "notes": "- bugfix\n- bugfix",
     "downloads": {
       "android": [
         {
@@ -66,7 +66,7 @@
   {
     "id": "estate-wallet",
     "name": "Estate Wallet",
-    "tagline": "UI/UX improvements",
+    "tagline": "",
     "category": null,
     "version": "v1.1.7",
     "published_at": "2026-12-11T12:16:23Z",
@@ -79,7 +79,7 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
       "profile_url": "https://github.com/council-estate"
     },
-    "notes": "UI/UX improvements\n",
+    "notes": "UI/UX improvements",
     "downloads": {
       "android": [
         {
@@ -98,7 +98,7 @@
   {
     "id": "afk-advanced",
     "name": "Afk Advanced",
-    "tagline": "Анти-афк с гибкой настройкой. --help в помощь",
+    "tagline": "",
     "category": null,
     "version": "v1.0.0",
     "published_at": "2026-12-10T22:04:40Z",
