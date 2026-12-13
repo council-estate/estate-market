@@ -4,26 +4,26 @@
     "name": "BMW E81 ID6 Launcher",
     "tagline": "bugfix",
     "category": null,
-    "version": "v2.1.1",
-    "published_at": "2026-12-13T20:37:24Z",
+    "version": "v2.1.2",
+    "published_at": "2026-12-13T21:45:57Z",
     "source": "official",
     "repo_full_name": "council-estate/estate-market",
-    "release_url": "https://github.com/council-estate/estate-market/releases/tag/bmw-e81-id6-launcher-v2.1.1",
+    "release_url": "https://github.com/council-estate/estate-market/releases/tag/bmw-e81-id6-launcher-v2.1.2",
     "author": {
       "username": "council-estate",
       "display_name": "council-estate",
       "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
       "profile_url": "https://github.com/council-estate"
     },
-    "notes": "- bugfix\n",
+    "notes": "- bugfix\n- bugfix\n",
     "downloads": {
       "android": [
         {
-          "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v2.1.1/bmw-id6-launcher-signed.apk",
+          "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v2.1.2/bmw-id6-launcher-signed.apk",
           "filename": "bmw-id6-launcher-signed.apk",
-          "size": 5026749,
+          "size": 5030845,
           "download_count": 0,
-          "sha256": "5a9e215223399668e4a1ac2d8eeaf01089d1e08ab35764e096d21bd516afa9e9"
+          "sha256": "547c09724e20852907cead64762697fa1a656fcbd5380dade12307a8acc57666"
         }
       ],
       "windows": [],
