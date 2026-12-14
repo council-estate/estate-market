@@ -1,5 +1,37 @@
 [
   {
+    "id": "bmw-e81-id6-launcher",
+    "name": "BMW E81 ID6 Launcher",
+    "tagline": "Лаунчер в стиле BMW iDrive 6 для ZXW",
+    "category": "Авто",
+    "version": "v2.1.3",
+    "published_at": "2026-12-14T08:03:51Z",
+    "source": "official",
+    "repo_full_name": "council-estate/estate-market",
+    "release_url": "https://github.com/council-estate/estate-market/releases/tag/bmw-e81-id6-launcher-v2.1.3",
+    "author": {
+      "username": "council-estate",
+      "display_name": "council-estate",
+      "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
+      "profile_url": "https://github.com/council-estate"
+    },
+    "notes": "- rear cam test",
+    "downloads": {
+      "android": [
+        {
+          "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v2.1.3/bmw-id6-launcher-signed.apk",
+          "filename": "bmw-id6-launcher-signed.apk",
+          "size": 5034941,
+          "download_count": 0,
+          "sha256": "5599b082eda7ff1bec3e09dd5989680f17fb4d696cd9471c69498a0ebdec05c7"
+        }
+      ],
+      "windows": [],
+      "linux": [],
+      "macos": []
+    }
+  },
+  {
     "id": "proxy-disabler",
     "name": "Proxy Disabler",
     "tagline": "Приложение-прослойка для автоматизации Samsung. Отключает прокси",
@@ -22,40 +54,8 @@
           "url": "https://github.com/council-estate/estate-market/releases/download/proxy-disabler-v1.0.5/ProxyDisabler-v1.0.5-release.apk",
           "filename": "ProxyDisabler-v1.0.5-release.apk",
           "size": 2397029,
-          "download_count": 0,
-          "sha256": "7f35dcebf823d57e61e76e4099c19a156df01cca94edbf73b67f2a35444d5d34"
-        }
-      ],
-      "windows": [],
-      "linux": [],
-      "macos": []
-    }
-  },
-  {
-    "id": "bmw-e81-id6-launcher",
-    "name": "BMW E81 ID6 Launcher",
-    "tagline": "",
-    "category": null,
-    "version": "v2.1.2",
-    "published_at": "2026-12-13T21:45:57Z",
-    "source": "official",
-    "repo_full_name": "council-estate/estate-market",
-    "release_url": "https://github.com/council-estate/estate-market/releases/tag/bmw-e81-id6-launcher-v2.1.2",
-    "author": {
-      "username": "council-estate",
-      "display_name": "council-estate",
-      "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
-      "profile_url": "https://github.com/council-estate"
-    },
-    "notes": "- bugfix\n- bugfix",
-    "downloads": {
-      "android": [
-        {
-          "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v2.1.2/bmw-id6-launcher-signed.apk",
-          "filename": "bmw-id6-launcher-signed.apk",
-          "size": 5030845,
           "download_count": 2,
-          "sha256": "547c09724e20852907cead64762697fa1a656fcbd5380dade12307a8acc57666"
+          "sha256": "7f35dcebf823d57e61e76e4099c19a156df01cca94edbf73b67f2a35444d5d34"
         }
       ],
       "windows": [],
