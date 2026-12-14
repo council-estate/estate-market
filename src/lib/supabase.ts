@@ -1,5 +1,11 @@
 import { createClient, type Session, type SupabaseClient } from '@supabase/supabase-js';
-import type { AuthUserProfile, CachedReleasePayload, SupabaseRepoRow } from '../types';
+import type {
+  AuthUserProfile,
+  BadgeStyle,
+  CachedReleasePayload,
+  DevBadgeInfo,
+  SupabaseRepoRow,
+} from '../types';
 
 const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || '';
 const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() || '';
@@ -86,6 +92,28 @@ export async function checkIsAllowedDev(): Promise<boolean> {
     return true; // fail open only if RPC wasn't migrated yet; RLS still enforces DB writes
   }
   return Boolean(data);
+}
+
+export async function fetchDevBadges(): Promise<Record<string, DevBadgeInfo>> {
+  if (!client) return {};
+  const { data, error } = await client.rpc('get_dev_badges');
+  if (error || !Array.isArray(data)) {
+    return {};
+  }
+  const map: Record<string, DevBadgeInfo> = {};
+  for (const row of data as Array<{
+    github_username?: string;
+    badge?: string;
+    badge_style?: string;
+  }>) {
+    const key = (row.github_username || '').trim().toLowerCase();
+    const label = (row.badge || '').trim();
+    if (!key || !label) continue;
+    const style: BadgeStyle =
+      row.badge_style === 'green' || row.badge_style === 'amber' ? row.badge_style : 'cyan';
+    map[key] = { badge: label, badgeStyle: style };
+  }
+  return map;
 }
 
 export async function fetchSupabaseRepos(): Promise<SupabaseRepoRow[]> {

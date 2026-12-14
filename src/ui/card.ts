@@ -30,12 +30,24 @@ export function renderAppCard({ app, detectedOS, updateStatus, index }: AppCardP
   const showDesktopQr = isDesktopOS(detectedOS) && androidAsset !== null;
   const recordNum = String(index + 1).padStart(2, '0');
 
+  const badgeStyleClass = (style: 'green' | 'cyan' | 'amber'): string => {
+    if (style === 'green') {
+      return 'border-[var(--border-strong)] text-[var(--accent)] bg-[var(--accent-dim)]';
+    }
+    if (style === 'amber') {
+      return 'border-[var(--amber)] text-[var(--amber)] bg-[var(--amber-dim)]';
+    }
+    return 'border-[var(--cyan)] text-[var(--cyan)] bg-[var(--cyan-dim)]';
+  };
+
   const sourceTag =
     app.source === 'personal'
       ? '<span class="font-mono-bbs text-[10px] px-1.5 py-0.5 border border-[var(--amber)] text-[var(--amber)] bg-[var(--amber-dim)]">ЛИЧНАЯ ПОЛКА</span>'
-      : app.source === 'community'
-        ? '<span class="font-mono-bbs text-[10px] px-1.5 py-0.5 border border-[var(--cyan)] text-[var(--cyan)] bg-[var(--cyan-dim)]">УЧАСТНИК</span>'
-        : '<span class="font-mono-bbs text-[10px] px-1.5 py-0.5 border border-[var(--border-strong)] text-[var(--accent)] bg-[var(--accent-dim)]">ОСНОВНОЙ</span>';
+      : app.author_badge
+        ? `<span class="font-mono-bbs text-[10px] px-1.5 py-0.5 border uppercase ${badgeStyleClass(app.author_badge.badgeStyle)}">${escapeHtml(app.author_badge.badge)}</span>`
+        : app.source === 'community'
+          ? '<span class="font-mono-bbs text-[10px] px-1.5 py-0.5 border border-[var(--cyan)] text-[var(--cyan)] bg-[var(--cyan-dim)]">УЧАСТНИК</span>'
+          : '<span class="font-mono-bbs text-[10px] px-1.5 py-0.5 border border-[var(--border-strong)] text-[var(--accent)] bg-[var(--accent-dim)]">ОСНОВНОЙ</span>';
 
   const platformBadges = PLATFORMS.map((p) => {
     const count = app.downloads[p.id].length;

@@ -7,7 +7,7 @@ import type {
 import { parseReleaseBodyMeta, splitCategoryPrefix, stripVersionFromTitle } from './format';
 import { fetchLatestRelease } from './github';
 import { createEmptyDownloads, normalizeDownloads } from './platforms';
-import { fetchSupabaseRepos, updateRepoCachedRelease } from './supabase';
+import { fetchDevBadges, fetchSupabaseRepos, updateRepoCachedRelease } from './supabase';
 
 const SUPABASE_CACHE_MAX_AGE_MS = 15 * 60 * 1000; // 15 min before refreshing from GitHub API
 
@@ -138,12 +138,13 @@ export async function loadFullCatalog(
 ): Promise<CatalogLoadResult> {
   const warnings: string[] = [];
 
-  const [staticAppsResult, supabaseRows] = await Promise.all([
+  const [staticAppsResult, supabaseRows, devBadges] = await Promise.all([
     fetchStaticCatalog().catch((err: unknown) => {
       warnings.push(err instanceof Error ? err.message : 'Ошибка загрузки catalog.json');
       return [] as AppEntry[];
     }),
     fetchSupabaseRepos(),
+    fetchDevBadges(),
   ]);
 
   const resolvedCommunity = await Promise.all(
@@ -161,11 +162,16 @@ export async function loadFullCatalog(
     }
   }
 
-  const apps = Array.from(byId.values()).sort((a, b) => {
-    const ta = Date.parse(a.published_at) || 0;
-    const tb = Date.parse(b.published_at) || 0;
-    return tb - ta;
-  });
+  const apps = Array.from(byId.values())
+    .map((app) => {
+      const badge = devBadges[app.author.username.toLowerCase()];
+      return badge ? { ...app, author_badge: badge } : app;
+    })
+    .sort((a, b) => {
+      const ta = Date.parse(a.published_at) || 0;
+      const tb = Date.parse(b.published_at) || 0;
+      return tb - ta;
+    });
 
   return {
     apps,

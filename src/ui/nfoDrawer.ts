@@ -40,9 +40,11 @@ export function renderNfoDrawer({
   const sourceLabel =
     app.source === 'personal'
       ? 'ЛИЧНАЯ ПОЛКА'
-      : app.source === 'community'
-        ? 'РЕПОЗИТОРИЙ УЧАСТНИКА'
-        : 'ОСНОВНОЙ КАТАЛОГ';
+      : app.author_badge
+        ? app.author_badge.badge.toUpperCase()
+        : app.source === 'community'
+          ? 'РЕПОЗИТОРИЙ УЧАСТНИКА'
+          : 'ОСНОВНОЙ КАТАЛОГ';
 
   const platformNames =
     platforms.length > 0 ? platforms.map((p) => PLATFORM_MAP[p].shortLabel).join(' / ') : 'НЕТ';

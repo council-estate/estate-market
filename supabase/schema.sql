@@ -1,19 +1,46 @@
 -- Estate Market: схема базы данных Supabase (PostgreSQL + RLS + Whitelist)
 -- Скопируйте весь этот файл и выполните в Supabase Dashboard -> SQL Editor -> New query -> Run
 
--- 1. Белый список разрешённых разработчиков (добавлять друзей можно прямо в Table Editor -> allowed_devs)
+-- 1. Белый список разрешённых разработчиков (добавлять друзей и менять бейджи можно в Table Editor -> allowed_devs)
 create table if not exists public.allowed_devs (
   github_username text primary key,
+  badge text not null default 'УЧАСТНИК',
+  badge_style text not null default 'cyan' check (badge_style in ('green', 'cyan', 'amber')),
   note text,
   added_at timestamptz not null default now()
 );
 
+-- Безопасное добавление колонок, если таблица уже была создана ранее
+alter table public.allowed_devs
+  add column if not exists badge text not null default 'УЧАСТНИК';
+
+alter table public.allowed_devs
+  add column if not exists badge_style text not null default 'cyan';
+
 alter table public.allowed_devs enable row level security;
 
 -- Добавляем владельца магазина в белый список (ники друзей добавляйте сюда же в нижнем регистре)
-insert into public.allowed_devs (github_username, note)
-values ('council-estate', 'Владелец архива')
-on conflict (github_username) do nothing;
+insert into public.allowed_devs (github_username, badge, badge_style, note)
+values ('council-estate', 'ОСНОВНОЙ', 'green', 'Владелец архива')
+on conflict (github_username) do update
+set badge = excluded.badge,
+    badge_style = excluded.badge_style;
+
+-- Публичная RPC-функция: отдаёт фронтенду только ник + бейдж (приватная колонка note не светится)
+create or replace function public.get_dev_badges()
+returns table (
+  github_username text,
+  badge text,
+  badge_style text
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select lower(github_username), badge, badge_style
+  from public.allowed_devs;
+$$;
 
 -- Вспомогательные функции для RLS
 create or replace function public.current_github_username()
@@ -74,6 +101,7 @@ grant select on table public.repos to anon;
 grant select, insert, update, delete on table public.repos to authenticated;
 grant execute on function public.current_github_username() to anon, authenticated;
 grant execute on function public.is_allowed_dev() to anon, authenticated;
+grant execute on function public.get_dev_badges() to anon, authenticated;
 
 -- Политики доступа (RLS)
 drop policy if exists "Read public or own repos" on public.repos;

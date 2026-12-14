@@ -25,6 +25,13 @@ export interface AuthorInfo {
 
 export type AppSource = 'official' | 'community' | 'personal';
 
+export type BadgeStyle = 'green' | 'cyan' | 'amber';
+
+export interface DevBadgeInfo {
+  badge: string;
+  badgeStyle: BadgeStyle;
+}
+
 export interface AppEntry {
   id: string;
   name: string;
@@ -33,6 +40,7 @@ export interface AppEntry {
   version: string;
   published_at: string;
   source: AppSource;
+  author_badge?: DevBadgeInfo;
   repo_full_name?: string;
   release_url?: string;
   repo_record_id?: string;
