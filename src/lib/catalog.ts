@@ -73,6 +73,7 @@ async function resolveSupabaseRepoToApp(
     release_url: `https://github.com/${row.repo_full_name}/releases`,
     repo_record_id: row.id,
     is_public: row.is_public,
+    raw_tagline: row.tagline,
     author: {
       username: row.dev_username,
       display_name: row.dev_display_name || row.dev_username,

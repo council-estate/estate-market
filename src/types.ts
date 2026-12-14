@@ -45,6 +45,7 @@ export interface AppEntry {
   release_url?: string;
   repo_record_id?: string;
   is_public?: boolean;
+  raw_tagline?: string | null;
   author: AuthorInfo;
   notes: string;
   downloads: Record<PlatformId, ReleaseAsset[]>;

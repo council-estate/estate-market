@@ -265,7 +265,12 @@ export function renderNfoDrawer({
               ? `
                 <div class="p-3 bg-[var(--surface-2)] border border-[var(--border-strong)] flex flex-wrap items-center justify-between gap-2 font-mono-bbs text-xs">
                   <span class="text-[var(--text-muted)]">УПРАВЛЕНИЕ ЗАПИСЬЮ:</span>
-                  <div class="flex items-center gap-2">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <button
+                      type="button"
+                      class="bbs-btn-secondary px-2.5 py-1 text-xs cursor-pointer text-[var(--accent)] border-[var(--border-strong)]"
+                      data-edit-repo="${escapeHtml(app.repo_record_id)}"
+                    >Редактировать</button>
                     <button
                       type="button"
                       class="bbs-btn-secondary px-2.5 py-1 text-xs cursor-pointer"

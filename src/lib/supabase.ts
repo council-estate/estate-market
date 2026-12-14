@@ -185,6 +185,33 @@ export async function updateRepoVisibility(repoId: string, isPublic: boolean): P
   if (error) throw new Error(error.message);
 }
 
+export interface UpdateRepoMetaPayload {
+  customTitle: string | null;
+  tagline: string | null;
+  isPublic: boolean;
+}
+
+export async function updateUserRepoMetadata(
+  repoId: string,
+  payload: UpdateRepoMetaPayload
+): Promise<void> {
+  if (!client) throw new Error('Supabase не подключён.');
+  const { error } = await client
+    .from('repos')
+    .update({
+      custom_title: payload.customTitle || null,
+      tagline: payload.tagline || null,
+      is_public: payload.isPublic,
+    })
+    .eq('id', repoId);
+  if (error) {
+    if (error.message.toLowerCase().includes('row-level security')) {
+      throw new Error('Нет прав на редактирование этой записи.');
+    }
+    throw new Error(error.message);
+  }
+}
+
 export async function updateRepoCachedRelease(
   repoId: string,
   cachedRelease: CachedReleasePayload

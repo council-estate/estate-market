@@ -246,6 +246,126 @@ export function renderAddRepoModal(
   `;
 }
 
+export interface EditRepoModalState {
+  repoId: string;
+  repoFullName: string;
+  customTitle: string;
+  tagline: string;
+  isPublic: boolean;
+  saving: boolean;
+  error: string | null;
+}
+
+export function renderEditRepoModal(state: EditRepoModalState): string {
+  return `
+    <div
+      id="edit-repo-backdrop"
+      class="bbs-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-[1px] flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Редактировать запись"
+    >
+      <div class="bbs-panel w-full max-w-lg border-[var(--border-strong)] max-h-[90vh] flex flex-col overflow-hidden">
+        <div class="px-4 py-3 bg-[var(--bg)] border-b border-[var(--border)] flex items-center justify-between shrink-0">
+          <span class="font-mono-bbs text-xs text-[var(--accent)]">EDIT_RECORD // ${escapeHtml(state.repoFullName)}</span>
+          <button
+            type="button"
+            id="btn-close-edit-repo"
+            class="font-mono-bbs text-xs text-[var(--text-muted)] hover:text-[var(--danger)] cursor-pointer"
+          >[ESC ×]</button>
+        </div>
+
+        <form id="edit-repo-form" class="p-4 sm:p-5 space-y-4 overflow-y-auto">
+          ${
+            state.error
+              ? `
+                <div class="p-3 bg-[var(--danger-dim)] border border-[var(--danger)] font-mono-bbs text-xs text-[var(--danger)]">
+                  ✕ ${escapeHtml(state.error)}
+                </div>
+              `
+              : ''
+          }
+
+          <div class="space-y-1.5">
+            <label for="edit-custom-title" class="block font-mono-bbs text-xs text-[var(--text-muted)]">
+              Название приложения:
+            </label>
+            <input
+              id="edit-custom-title"
+              type="text"
+              value="${escapeHtml(state.customTitle)}"
+              placeholder="Оставьте пустым, чтобы использовать имя репозитория"
+              class="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] focus:border-[var(--accent)] focus:outline-none font-mono-bbs text-xs text-[var(--text-strong)] rounded-[2px]"
+            />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="edit-tagline" class="block font-mono-bbs text-xs text-[var(--text-muted)]">
+              Описание (можно с префиксом <code class="text-[var(--accent)]">[Категория] Текст</code>):
+            </label>
+            <textarea
+              id="edit-tagline"
+              rows="3"
+              placeholder="[Утилиты] Краткое описание программы"
+              class="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] focus:border-[var(--accent)] focus:outline-none font-mono-bbs text-xs text-[var(--text-strong)] rounded-[2px] resize-y"
+            >${escapeHtml(state.tagline)}</textarea>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="block font-mono-bbs text-xs text-[var(--text-muted)]">Видимость в архиве:</span>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="p-2.5 border cursor-pointer rounded-[2px] ${
+                state.isPublic
+                  ? 'border-[var(--accent)] bg-[var(--accent-dim)]'
+                  : 'border-[var(--border)] bg-[var(--bg)]'
+              }">
+                <input
+                  type="radio"
+                  name="edit-repo-visibility"
+                  value="public"
+                  class="sr-only"
+                  ${state.isPublic ? 'checked' : ''}
+                />
+                <div class="font-mono-bbs text-xs font-semibold text-[var(--text-strong)]">Общий каталог</div>
+                <div class="text-[11px] text-[var(--text-muted)] mt-0.5">Видно всем гостям и друзьям</div>
+              </label>
+              <label class="p-2.5 border cursor-pointer rounded-[2px] ${
+                !state.isPublic
+                  ? 'border-[var(--amber)] bg-[var(--amber-dim)]'
+                  : 'border-[var(--border)] bg-[var(--bg)]'
+              }">
+                <input
+                  type="radio"
+                  name="edit-repo-visibility"
+                  value="personal"
+                  class="sr-only"
+                  ${!state.isPublic ? 'checked' : ''}
+                />
+                <div class="font-mono-bbs text-xs font-semibold text-[var(--text-strong)]">Личная полка</div>
+                <div class="text-[11px] text-[var(--text-muted)] mt-0.5">Видно только вам после входа</div>
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-[var(--border)] flex items-center justify-end gap-2">
+            <button
+              type="button"
+              id="btn-cancel-edit-repo"
+              class="bbs-btn-secondary px-3 py-2 text-xs cursor-pointer"
+            >Отмена</button>
+            <button
+              type="submit"
+              id="btn-submit-edit-repo"
+              class="bbs-btn-primary px-4 py-2 text-xs cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              ${state.saving ? 'disabled' : ''}
+            >${state.saving ? 'Сохранение...' : 'Сохранить изменения'}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+}
+
 export function renderSupabaseInfoModal(): string {
   return `
     <div

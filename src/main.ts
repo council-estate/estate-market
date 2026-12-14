@@ -20,6 +20,7 @@ import {
   signInWithGitHub,
   signOut,
   updateRepoVisibility,
+  updateUserRepoMetadata,
 } from './lib/supabase';
 import {
   applyCrt,
@@ -40,8 +41,10 @@ import {
 import {
   createInitialAddRepoState,
   renderAddRepoModal,
+  renderEditRepoModal,
   renderSupabaseInfoModal,
   type AddRepoModalState,
+  type EditRepoModalState,
 } from './ui/addRepoModal';
 import { renderAppCard } from './ui/card';
 import { renderHeader } from './ui/header';
@@ -66,6 +69,7 @@ interface AppState {
   qrModal: QrModalData | null;
   addRepoOpen: boolean;
   addRepoState: AddRepoModalState;
+  editRepoState: EditRepoModalState | null;
   supabaseInfoOpen: boolean;
   toast: string | null;
 }
@@ -102,6 +106,7 @@ const state: AppState = {
   qrModal: null,
   addRepoOpen: false,
   addRepoState: createInitialAddRepoState(),
+  editRepoState: null,
   supabaseInfoOpen: false,
   toast: null,
 };
@@ -197,13 +202,19 @@ function countPersonalApps(): number {
 
 function hasAnyOverlayOpen(): boolean {
   return Boolean(
-    state.qrModal || state.addRepoOpen || state.supabaseInfoOpen || state.openNfoAppId
+    state.qrModal ||
+      state.addRepoOpen ||
+      state.editRepoState ||
+      state.supabaseInfoOpen ||
+      state.openNfoAppId
   );
 }
 
 function closeTopOverlay(): void {
   if (state.qrModal) {
     state.qrModal = null;
+  } else if (state.editRepoState) {
+    state.editRepoState = null;
   } else if (state.addRepoOpen) {
     state.addRepoOpen = false;
   } else if (state.supabaseInfoOpen) {
@@ -310,6 +321,7 @@ function render(): void {
       : '',
     state.qrModal ? renderQrModal(state.qrModal) : '',
     state.addRepoOpen && state.user ? renderAddRepoModal(state.user, state.addRepoState) : '',
+    state.editRepoState ? renderEditRepoModal(state.editRepoState) : '',
     state.supabaseInfoOpen ? renderSupabaseInfoModal() : '',
   ].join('');
 
@@ -698,6 +710,29 @@ function bindEvents(): void {
   });
 
   // Owner record actions in NFO drawer
+  document.querySelectorAll<HTMLElement>('[data-edit-repo]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const repoId = el.dataset.editRepo;
+      const app = state.apps.find((a) => a.repo_record_id === repoId);
+      if (!app || !app.repo_record_id) return;
+      state.editRepoState = {
+        repoId: app.repo_record_id,
+        repoFullName: app.repo_full_name || app.name,
+        customTitle: app.name,
+        tagline:
+          app.raw_tagline !== undefined && app.raw_tagline !== null
+            ? app.raw_tagline
+            : app.category && app.category !== 'Сообщество' && app.category !== 'Личная полка'
+              ? `[${app.category}] ${app.tagline}`.trim()
+              : app.tagline,
+        isPublic: app.is_public !== false,
+        saving: false,
+        error: null,
+      };
+      render();
+    });
+  });
+
   document.querySelectorAll<HTMLElement>('[data-toggle-repo-visibility]').forEach((el) => {
     el.addEventListener('click', async () => {
       const repoId = el.dataset.toggleRepoVisibility;
@@ -789,6 +824,60 @@ function bindEvents(): void {
 
   document.getElementById('add-repo-form')?.addEventListener('submit', (e) => {
     void handleSaveRepo(e);
+  });
+
+  // Edit Repo Modal bindings
+  document.getElementById('btn-close-edit-repo')?.addEventListener('click', closeTopOverlay);
+  document.getElementById('btn-cancel-edit-repo')?.addEventListener('click', closeTopOverlay);
+  document.getElementById('edit-repo-backdrop')?.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeTopOverlay();
+  });
+
+  const editTitle = document.getElementById('edit-custom-title') as HTMLInputElement | null;
+  editTitle?.addEventListener('input', () => {
+    if (state.editRepoState) state.editRepoState.customTitle = editTitle.value;
+  });
+
+  const editTagline = document.getElementById('edit-tagline') as HTMLTextAreaElement | null;
+  editTagline?.addEventListener('input', () => {
+    if (state.editRepoState) state.editRepoState.tagline = editTagline.value;
+  });
+
+  document
+    .querySelectorAll<HTMLInputElement>('input[name="edit-repo-visibility"]')
+    .forEach((radio) => {
+      radio.addEventListener('change', () => {
+        if (state.editRepoState) {
+          state.editRepoState.isPublic = radio.value === 'public';
+          render();
+        }
+      });
+    });
+
+  document.getElementById('edit-repo-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!state.editRepoState) return;
+    const target = state.editRepoState;
+    target.saving = true;
+    target.error = null;
+    render();
+    try {
+      await updateUserRepoMetadata(target.repoId, {
+        customTitle: target.customTitle.trim() || null,
+        tagline: target.tagline.trim() || null,
+        isPublic: target.isPublic,
+      });
+      state.editRepoState = null;
+      showToast('Запись обновлена');
+      await refreshCatalog(false);
+    } catch (err) {
+      if (state.editRepoState) {
+        state.editRepoState.error =
+          err instanceof Error ? err.message : 'Ошибка сохранения изменений';
+        state.editRepoState.saving = false;
+      }
+      render();
+    }
   });
 }
 
