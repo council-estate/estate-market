@@ -4,26 +4,26 @@
     "name": "BMW E81 ID6 Launcher",
     "tagline": "Лаунчер в стиле BMW iDrive 6 для ZXW",
     "category": "Авто",
-    "version": "v2.2.0",
-    "published_at": "2026-12-14T09:01:44Z",
+    "version": "v2.2.1",
+    "published_at": "2026-12-15T15:15:05Z",
     "source": "official",
     "repo_full_name": "council-estate/estate-market",
-    "release_url": "https://github.com/council-estate/estate-market/releases/tag/bmw-e81-id6-launcher-v2.2.0",
+    "release_url": "https://github.com/council-estate/estate-market/releases/tag/bmw-e81-id6-launcher-v2.2.1",
     "author": {
       "username": "council-estate",
       "display_name": "council-estate",
       "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
       "profile_url": "https://github.com/council-estate"
     },
-    "notes": "- Rear Camera override support",
+    "notes": "- pdc and camera nngles fix",
     "downloads": {
       "android": [
         {
-          "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v2.2.0/bmw-id6-launcher-signed.apk",
+          "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v2.2.1/bmw-id6-launcher-signed.apk",
           "filename": "bmw-id6-launcher-signed.apk",
-          "size": 5120957,
+          "size": 5133245,
           "download_count": 0,
-          "sha256": "1f05a6456a494113a8770be3aaffd36a7eb832472611c90ae4d60e64cee69e84"
+          "sha256": "1f300344d23e92117b5e1c7008771914b3d34e41248334a229d911b46fca2659"
         }
       ],
       "windows": [],
