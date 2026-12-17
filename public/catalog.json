@@ -4,26 +4,26 @@
     "name": "BMW E81 ID6 Launcher",
     "tagline": "Лаунчер в стиле BMW iDrive 6 для ZXW",
     "category": "Авто",
-    "version": "v2.3.0",
-    "published_at": "2026-12-17T13:50:01Z",
+    "version": "v2.3.2",
+    "published_at": "2026-12-17T14:21:20Z",
     "source": "official",
     "repo_full_name": "council-estate/estate-market",
-    "release_url": "https://github.com/council-estate/estate-market/releases/tag/bmw-e81-id6-launcher-v2.3.0",
+    "release_url": "https://github.com/council-estate/estate-market/releases/tag/bmw-e81-id6-launcher-v2.3.2",
     "author": {
       "username": "council-estate",
       "display_name": "council-estate",
       "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
       "profile_url": "https://github.com/council-estate"
     },
-    "notes": "Добавлены анимации\nУлучшенная организация плиток\nПоддержка многих стримингов\nФильтр шайбы\nРетро тема",
+    "notes": "- Bugfix",
     "downloads": {
       "android": [
         {
-          "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v2.3.0/bmw-id6-launcher-signed.apk",
+          "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v2.3.2/bmw-id6-launcher-signed.apk",
           "filename": "bmw-id6-launcher-signed.apk",
-          "size": 5215165,
+          "size": 6321533,
           "download_count": 0,
-          "sha256": "53a2163b98dcfa9f6cf61a24f687e7212fabf34cf1fa202ebd58b43fe7005dd6"
+          "sha256": "99fea485c5c827fd9584279ef9b460c491486060d98901ef695716645967a992"
         }
       ],
       "windows": [],
