@@ -4,11 +4,11 @@
     "name": "BMW E81 ID6 Launcher",
     "tagline": "Лаунчер в стиле iD6 для ZXW",
     "category": "Авто",
-    "version": "v2.8.3",
-    "published_at": "2026-12-22T23:32:23Z",
+    "version": "v2.8.4",
+    "published_at": "2026-12-22T23:46:16Z",
     "source": "official",
     "repo_full_name": "council-estate/estate-market",
-    "release_url": "https://github.com/council-estate/estate-market/releases/tag/bmw-e81-id6-launcher-v2.8.3",
+    "release_url": "https://github.com/council-estate/estate-market/releases/tag/bmw-e81-id6-launcher-v2.8.4",
     "author": {
       "username": "council-estate",
       "display_name": "council-estate",
@@ -19,11 +19,11 @@
     "downloads": {
       "android": [
         {
-          "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v2.8.3/bmw-id6-launcher-signed.apk",
+          "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v2.8.4/bmw-id6-launcher-signed.apk",
           "filename": "bmw-id6-launcher-signed.apk",
-          "size": 6789653,
+          "size": 6793749,
           "download_count": 0,
-          "sha256": "d31c3fc9302facb2b95cf44c3a0e0bb78e80730e1078ba43fcde6cf3a44e159c"
+          "sha256": "fdccee3f88864d155b4c1c2d12789585659c1c2d546308c247ce5d58c2ba3312"
         }
       ],
       "windows": [],
