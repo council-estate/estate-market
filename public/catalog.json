@@ -1,5 +1,37 @@
 [
   {
+    "id": "bmw-e81-id6-launcher",
+    "name": "BMW E81 ID6 Launcher",
+    "tagline": "Лаунчер в стиле iD6 для ZXW",
+    "category": "Авто",
+    "version": "v3.0.4",
+    "published_at": "2026-12-23T17:22:43Z",
+    "source": "official",
+    "repo_full_name": "council-estate/estate-market",
+    "release_url": "https://github.com/council-estate/estate-market/releases/tag/bmw-e81-id6-launcher-v3.0.4",
+    "author": {
+      "username": "council-estate",
+      "display_name": "council-estate",
+      "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
+      "profile_url": "https://github.com/council-estate"
+    },
+    "notes": "- remote theme changer + 2gis support",
+    "downloads": {
+      "android": [
+        {
+          "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v3.0.4/bmw-id6-launcher-signed.apk",
+          "filename": "bmw-id6-launcher-signed.apk",
+          "size": 7940741,
+          "download_count": 0,
+          "sha256": "8fcd322e0785cb5371e7d6e4b75fc70e374c6f3f35efe14d2a722da0a5d891bd"
+        }
+      ],
+      "windows": [],
+      "linux": [],
+      "macos": []
+    }
+  },
+  {
     "id": "e81-remote",
     "name": "E81 Remote",
     "tagline": "",
@@ -24,38 +56,6 @@
           "size": 27993730,
           "download_count": 0,
           "sha256": "a20a2934fe12f8020957f227427131dce3c61de55e9e05de305cbc2fecd8fc4a"
-        }
-      ],
-      "windows": [],
-      "linux": [],
-      "macos": []
-    }
-  },
-  {
-    "id": "bmw-e81-id6-launcher",
-    "name": "BMW E81 ID6 Launcher",
-    "tagline": "Лаунчер в стиле iD6 для ZXW",
-    "category": "Авто",
-    "version": "v3.0.3",
-    "published_at": "2026-12-23T11:11:24Z",
-    "source": "official",
-    "repo_full_name": "council-estate/estate-market",
-    "release_url": "https://github.com/council-estate/estate-market/releases/tag/bmw-e81-id6-launcher-v3.0.3",
-    "author": {
-      "username": "council-estate",
-      "display_name": "council-estate",
-      "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
-      "profile_url": "https://github.com/council-estate"
-    },
-    "notes": "- performance overhaul",
-    "downloads": {
-      "android": [
-        {
-          "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v3.0.3/bmw-id6-launcher-signed.apk",
-          "filename": "bmw-id6-launcher-signed.apk",
-          "size": 7936645,
-          "download_count": 2,
-          "sha256": "517794a2b94b62159e238af209f54c0bbe13156df026231178fd448fd46657ea"
         }
       ],
       "windows": [],
