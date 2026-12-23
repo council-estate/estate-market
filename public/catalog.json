@@ -4,26 +4,26 @@
     "name": "BMW E81 ID6 Launcher",
     "tagline": "Лаунчер в стиле iD6 для ZXW",
     "category": "Авто",
-    "version": "v3.0.0",
-    "published_at": "2026-12-23T09:45:12Z",
+    "version": "v3.0.1",
+    "published_at": "2026-12-23T10:31:41Z",
     "source": "official",
     "repo_full_name": "council-estate/estate-market",
-    "release_url": "https://github.com/council-estate/estate-market/releases/tag/bmw-e81-id6-launcher-v3.0.0",
+    "release_url": "https://github.com/council-estate/estate-market/releases/tag/bmw-e81-id6-launcher-v3.0.1",
     "author": {
       "username": "council-estate",
       "display_name": "council-estate",
       "avatar_url": "https://avatars.githubusercontent.com/u/127541709?v=4",
       "profile_url": "https://github.com/council-estate"
     },
-    "notes": "- osm fix + remote control support",
+    "notes": "- some improvements",
     "downloads": {
       "android": [
         {
-          "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v3.0.0/bmw-id6-launcher-signed.apk",
+          "url": "https://github.com/council-estate/estate-market/releases/download/bmw-e81-id6-launcher-v3.0.1/bmw-id6-launcher-signed.apk",
           "filename": "bmw-id6-launcher-signed.apk",
-          "size": 7928453,
+          "size": 7932549,
           "download_count": 0,
-          "sha256": "d3a62ccb8e12af13e407e2d4e8757f993dee54c79b248a4a005d62023a8d48be"
+          "sha256": "0c31335759b7cd0e081813889f4c6de98f4abe85f61863cafd358eaed451ff6e"
         }
       ],
       "windows": [],
